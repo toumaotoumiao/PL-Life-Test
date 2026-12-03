@@ -11,7 +11,7 @@ test('all final export surfaces share one pixel-size inspection switch',()=>{
 });
 test('inspection only touches preview layout; source canvas stays exporter input',()=>{
  assert.match(html,/renderUnifiedExportStage\(pending\)[\s\S]*?stage\.appendChild\(canvas\)/);
- assert.match(html,/function preparePendingExportBlobs\(pending\)\{const payload=resolveUnifiedExportPayload\(pending,false\)/);
+ assert.match(html,/function preparePendingExportBlobs\(pending\)\{assertPendingExportCurrent\(pending\);const payload=resolveUnifiedExportPayload\(pending,false\)/);
  assert.match(html,/const previousLeft=stage\.scrollLeft,previousTop=stage\.scrollTop/);
  assert.match(html,/stage\.scrollLeft=Math\.min\(previousLeft/);
  for(const label of ['PC','模组','个人统计'])assert.ok(html.includes(label));

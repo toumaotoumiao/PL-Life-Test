@@ -14,7 +14,7 @@ function sliceBetween(a,b){
 
 test('integrated module dossier measures real wrapped text before assigning panel height',()=>{
   const body=sliceBetween('function moduleCompleteBlocks(m,state,continuous=false){','function moduleCompleteCanvases(m,state){');
-  assert.match(body,/pcArchiveTextLines\(measure,String\(text\|\|''\),contentW,999,bodyFont\)/);
+  assert.match(body,/moduleExportFullLines\(measure,text,contentW,bodyFont\)/);
   assert.match(body,/headerH\+top\+Math\.max\(0,contentH\)\+bottom/);
   assert.match(body,/contentTop:top,gapAfter:metrics\.blockGap/);
   assert.doesNotMatch(body,/Math\.ceil\(String\(text\)\.length\//,'long text must not estimate line count from character count');
@@ -37,13 +37,16 @@ test('all integrated module blocks reserve top, bottom and inter-block whitespac
 });
 
 test('standalone recruitment page shares measured blocks with continuous export and sizes canvas dynamically',()=>{
-  const blocks=sliceBetween('function moduleRecruitBlocks(m){','function moduleRecruitCanvas(m){');
-  const body=sliceBetween('function moduleRecruitCanvas(m){','function moduleRatingCanvas(m){');
-  assert.match(blocks,/pcArchiveTextLines\(measure,String\(value\),968,10,font\)/);
-  assert.match(blocks,/h:58\+topPad\+safeLines\.length\*lineH\+bottomPad/);
+  const blocks=sliceBetween('function moduleRecruitBlocks(m){','function moduleRecruitCanvas(m,blocks=');
+  const body=sliceBetween('function moduleRecruitCanvas(m,blocks=','function moduleRatingCanvas(m){');
+  assert.match(blocks,/moduleExportFullLines\(measure,value,968,font\)/);
+  assert.match(blocks,/h:42\+topPad\+safeLines\.length\*lineH\+bottomPad/);
   assert.match(body,/blocks=moduleRecruitBlocks\(m\)/);
-  assert.match(body,/const H=Math\.max\(760,190\+bodyH\+48\)/);
+  assert.match(body,/const H=Math\.max\(360,198\+bodyH\+48\)/);
   assert.doesNotMatch(body,/H=1180/,'recruitment canvas must not stay at a fixed height');
+  assert.match(blocks,/lines\.slice\(i,i\+36\)/);
+  assert.match(body,/groups\.map\(\(g,i\)=>moduleRecruitCanvas/);
+  assert.match(body,/groups.length>16/);
 });
 
 test('PC complete archive keeps its existing measured top/bottom spacing model',()=>{

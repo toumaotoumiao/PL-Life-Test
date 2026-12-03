@@ -7,6 +7,8 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'../..');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+const liveBrowser=fs.readFileSync(path.join(root,'.github/pl-ci/round88-settings-live-browser.cjs'),'utf8');
+const workflow=fs.readFileSync(path.join(root,'.github/workflows/pl-browser-synthetic.yml'),'utf8');
 const ids=['exportBtn','exportCompactBackupBtn','importBtn','importFile','verifySavedBackupBtn','verifySavedBackupFile',
 'exportWorkspacePreviewBtn','inspectWorkspacePreviewBtn','inspectWorkspacePreviewFile','exportEncryptedBtn','importEncryptedBtn',
 'encryptedImportFile','importLegacyModuleBtn','legacyModuleImportFile','deviceMigrationGuide','deviceMigrationInspectFile',
@@ -39,15 +41,36 @@ test('one primary import, ZIP/JSON/HTML/encrypted formats and verified restore p
  assert.match(html,/async function restoreUnifiedCompleteBackup\(file\)/);
  assert.match(html,/async function inspectWorkspacePreviewFromInput\(file\)/);
 });
-test('backup primary has 2 visible actions, secondary tools tucked away',()=>{
+test('backup primary has 3 visible actions, legacy import and other tools tucked away',()=>{
  const body=html.slice(html.indexOf('id="backupPrimaryActions"'),html.indexOf('data-collapse-key="settings:data:backup-more-options"'));
- assert.match(body,/id="exportBtn"/);assert.match(body,/id="importBtn"/);
+ assert.match(body,/id="exportBtn"/);assert.match(body,/id="verifySavedBackupBtn"/);assert.match(body,/id="restoreFromBackupBtn"/);
+ assert(!body.includes('id="importBtn"'),'legacy import must remain in collapsed section');
+ assert.match(html,/data-collapse-key="settings:data:backup-more-options"[\s\S]*?id="importBtn"/);
  assert(!body.includes('id="exportEncryptedBtn"'),'encrypted tool leaked into main actions');
  assert(!body.includes('id="importLegacyModuleBtn"'),'legacy module leaked into main actions');
  assert.match(html,/data-settings-panel="advanced"/);
  assert.match(html,/data-collapse-key="settings:advanced:encrypted"/);
  assert.match(html,/data-settings-panel="migration"/);
  assert.match(html,/data-collapse-key="settings:migration:legacy"/);
+});
+test('Round88 opens collapsed compatible imports before native file selection',()=>{
+ assert.match(liveBrowser,/details\[data-collapse-key="settings:data:backup-more-options"\]/);
+ assert.match(liveBrowser,/secondaryImport\.locator\('summary'\)\.click\(\)/);
+ assert.match(liveBrowser,/importTrigger\.waitFor\(\{state:'visible'/);
+ assert.match(liveBrowser,/Promise\.all\(\[/);
+ assert.match(liveBrowser,/page\.waitForEvent\('filechooser'/);
+ assert.match(liveBrowser,/native\.element\(\)\.getAttribute\('id'\)/);
+ assert.doesNotMatch(liveBrowser,/const chooser=page\.waitForEvent/);
+});
+test('Round88 is enforced after collecting later Chromium results',()=>{
+ assert.match(workflow,/id: round88_browser[\s\S]*?continue-on-error: true[\s\S]*?run: node \.github\/pl-ci\/round88-settings-live-browser\.cjs/);
+ assert.match(workflow,/Round88:\$\{\{ steps\.round88_browser\.outcome \}\}/);
+});
+test('tablet backup action cards keep clickable minimum width and preserve restore entry',()=>{
+ assert.match(html,/@media\s*\(min-width:761px\)\s*and\s*\(max-width:1023px\)\s*\{[\s\S]*?#settingsModal #backupPrimaryActions\s*\{\s*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
+ assert.match(html,/#settingsModal #backupRestoreAction\s*\{\s*grid-column:1\/-1!important/);
+ assert.match(liveBrowser,/primaryGridColumns:getComputedStyle\(group\)\.gridTemplateColumns/);
+ assert.match(liveBrowser,/settings-layout-failure-/);
 });
 test('version and cache are synchronized, data schema is not rewritten',()=>{
  const version=html.match(/const APP_UI_VERSION = "([0-9.]+)"/)?.[1];

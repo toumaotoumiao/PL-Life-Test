@@ -1,847 +1,448 @@
 {
   "format": "pl-life-current-project-status",
-  "statusVersion": 1,
-  "sourceOfTruth": true,
-  "updatedAt": "2026-10-07",
+  "updatedAt": "2026-12-03",
   "current": {
-    "stage": 114,
-    "appVersion": "8.1.12.292",
+    "stage": 168,
+    "appVersion": "8.1.12.348",
     "schemaVersion": 26,
-    "branchState": "release-candidate",
-    "focus": [
-      "修复 GitHub Actions synthetic Chromium 的 Round141 假失败",
-      "Round141 隔离 PC 完整档案导出夹具同步当前 moduleRuleDisplay 生产依赖",
-      "保持 Stage113 开团计划默认具体时间产品逻辑不变"
-    ]
-  },
-  "statusPolicy": {
-    "authoritativeFile": "CURRENT_PROJECT_STATUS.json",
-    "historicalStageReports": "immutable_snapshots_not_current_status",
-    "rule": "判断当前版本、完成度、真实设备验收、发布状态和未闭环事项时只以本文件为准；STAGE*.md 仅用于追溯当时状态。",
-    "updateRule": "每次改变产品版本、验收结论、发布状态或主要工作流完成度时同步更新本文件。"
-  },
-  "acceptedBaselines": {
-    "dataRecoveryAndMigration": {
-      "state": "accepted",
-      "acceptedThrough": "8.1.12.265",
-      "scope": "完整 ZIP、历史迁移、恢复后刷新、二次导出与数据保护总体验收",
-      "note": "Stage85/86 后续在 PL19 中完成总体验收；旧 Stage86 报告中的 0% 仅代表报告生成时尚未执行真实设备步骤。"
-    },
-    "realDeviceGeneral": {
-      "state": "accepted",
-      "acceptedThrough": "8.1.12.265",
-      "windows": "accepted",
-      "mobile": "accepted",
-      "excelWps": "accepted",
-      "source": "PL19 manual acceptance",
-      "note": "后续 UI 或 Excel 变更仍需针对变更范围追加当前版本验收，不能自动继承为当前版本全量真机通过。"
-    }
+    "focus": "V2 RC07 · Review E consolidated candidate, native conversion and recovery pending; NOT_APPROVED"
   },
   "currentVersionAcceptance": {
-    "automated": {
-      "state": "stage114-local-regression-passed-github-synthetic-rerun-pending",
-      "node": {
-        "state": "pass",
-        "passed": 1036,
-        "total": 1036
-      },
-      "imageExportRegression": {
-        "state": "covered-by-full-node-and-targeted-browser-regressions",
-        "stage91BaselinePassed": 123,
-        "stage91BaselineTotal": 123
-      },
-      "round265SourcePreviewBrowser": {
-        "passed": 14,
-        "total": 14,
-        "viewports": [
-          390,
-          1280
-        ]
-      },
-      "round161StatsSourceFinalBrowser": {
-        "passed": 32,
-        "total": 32,
-        "viewports": [
-          375,
-          1280
-        ]
-      },
-      "productionPreflight": "pass",
-      "workflowYaml": {
-        "state": "pass",
-        "passed": 2,
-        "total": 2
-      },
-      "round267HoFreeColumnBrowser": {
-        "passed": 14,
-        "total": 14,
-        "viewports": [
-          390,
-          1280
-        ],
-        "verifiedLayouts": [
-          "3/3 default",
-          "5/1 pointer drag",
-          "6/0 selector fallback"
-        ],
-        "pagedPreview": true,
-        "mobileTouchTargetPx": 44
-      },
-      "round267StaticContract": {
-        "passed": 4,
-        "total": 4
-      },
-      "round264DndTemplateBrowser": {
-        "passed": 11,
-        "total": 11,
-        "scope": "D&D 已核实模板六属性回填与工作簿保真"
-      },
-      "round268DndTemplateBindStatic": {
-        "passed": 4,
-        "total": 4
-      },
-      "round268DndTemplateBindBrowser": {
-        "passed": 8,
-        "total": 8,
-        "scope": "未绑定时设置模板；保存后直接导出；版次切换重新设置",
-        "storageHarness": "isolated-memory-workbook-stub",
-        "note": "当前执行环境阻止 localhost 原生 IndexedDB 浏览器导航；原生附件/完整 ZIP 持久化继续由既有存储与恢复回归覆盖，不将本项冒充原生 IndexedDB 真机证明。"
-      },
-      "baselineInheritedFrom": "Stage113 full Node 1036/1036 + Round285 Chromium 72/72；Stage114 仅修复 Round141 synthetic fixture 依赖并重新回归",
-      "targetedStaticChecksStage95": {
-        "passed": 10,
-        "total": 10,
-        "items": [
-          "APP_UI_VERSION 升级到 v8.1.12.273",
-          "版本显示统一到 v8.1.12.273",
-          "PL 导出头部眉题从‘PL · 玩家侧’简化为‘PL’",
-          "KP 导出头部眉题从‘KP · 带团侧’简化为‘KP’",
-          "PL 导出标题去掉‘· PL’后缀",
-          "KP 导出标题去掉‘· KP’后缀",
-          "跑团整理预览标题改为统一‘跑团整理 · 导出预览’",
-          "跑团整理预览说明去掉‘当前编排：’等赘述",
-          "分栏摘要去掉‘独立列瀑布’等说明性文案",
-          "跨列区域提示缩短为简短标签"
-        ]
-      },
-      "round269ExportCopyReduction": {
-        "passed": 4,
-        "total": 4,
-        "state": "pass",
-        "scope": "全站图片导出文案减法、必要隐私风险保留、版本一致性与历史连续性"
-      },
-      "round164UnifiedFinalPreviewBrowser": {
-        "passed": 22,
-        "total": 22,
-        "viewports": [
-          375,
-          1280
-        ],
-        "scope": "最终预览适应宽度/原尺寸、分页/长图、页面不横向溢出"
-      },
-      "targetedStaticChecksStage97": {
-        "state": "pass",
-        "passed": 6,
-        "total": 6,
-        "items": [
-          "统一导出头部支持无眉题紧凑模式",
-          "PL／KP 跑团整理成品去掉最后的身份眉题并收紧头部",
-          "年度排期总标题区移除重复图例",
-          "整合回顾移除重复范围说明和“高密度回顾”标签",
-          "PC 图库与空经历删除程序说明",
-          "长图最终预览说明缩短"
-        ]
-      },
-      "round270ExportOutputDensityStatic": {
-        "passed": 6,
-        "total": 6,
-        "state": "pass",
-        "scope": "导出成品头部压缩、年度排期重复说明移除、整合回顾数据优先、PC 成品说明减法"
-      },
-      "round270ExportOutputDensityBrowser": {
-        "passed": 8,
-        "total": 8,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "无眉题紧凑头部高度、正常头部安全高度与版本运行时一致性"
-      },
-      "targetedStaticChecksStage98": {
-        "passed": 6,
-        "total": 6,
-        "state": "pass",
-        "scope": "年度排期头部空白、PC／模组动态高度、单桌回顾紧凑布局、PL／KP 卡片测量一致、整合回顾密度联动、版本一致性"
-      },
-      "round271ExportInternalDensityBrowser": {
-        "passed": 8,
-        "total": 8,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "PL／KP 分组头与条目、单桌回顾面板和概览高度的绘制/测量一致性"
-      },
-      "targetedStaticChecksStage99": {
-        "state": "pass",
-        "passed": 6,
-        "total": 6,
-        "scope": "长 PC/HO、长 Log、稀疏画布、连续长图头部与版本一致性"
-      },
-      "round272ExportExtremeContentBrowser": {
-        "state": "pass",
-        "passed": 12,
-        "total": 12,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "长 PC/HO 与 Log 完整换行、稀疏/极端内容几何、页面横向溢出与运行时版本"
-      },
-      "round242DndResponsiveContract": {
-        "state": "pass",
-        "passed": 82,
-        "total": 82,
-        "viewports": [
-          320,
-          375,
-          390,
-          430,
-          768,
-          1024,
-          1280,
-          1440
-        ],
-        "scope": "同一 D&D PC 在未绑定模板时验证“设置 D&D 角色卡模板”，绑定同版合成模板元数据后验证“导出 D&D 角色 Excel 卡”；legacy standalone diagnostic XLSX 继续只读回归"
-      },
-      "historicalSyntheticBrowserV274": {
-        "state": "reviewed",
-        "source": "pl-synthetic-browser-result (14).zip",
-        "appVersion": "8.1.12.274",
-        "conclusion": "主体浏览器与原生恢复证据有效；Round242 的 8 个 export-button-ready 失败属于 Stage93 后产品语义变更导致的旧契约假红，不作为产品故障。",
-        "nativeRestoreRound187": "pass"
-      },
-      "stage100TargetedBrowser": {
-        "state": "pass",
-        "passed": 211,
-        "total": 211,
-        "scope": "Round242/264/268 D&D + Stage99 图片导出关键浏览器回归（161/164/265/267/270/271/272）"
-      },
-      "round273DndIdentityMapStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4,
-        "scope": "D&D 七项身份/战斗模板坐标映射、安全拒绝、保存与直接导出契约"
-      },
-      "round273DndIdentityMapBrowser": {
-        "state": "pass",
-        "passed": 16,
-        "total": 16,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "合成 21-sheet 模板：六属性+七项人工映射字段共 13 项回填；公式/标签/重复/不存在格拒绝；映射元数据备份序列化保持"
-      },
-      "stage101TargetedBrowser": {
-        "state": "pass",
-        "passed": 227,
-        "total": 227,
-        "scope": "D&D Round242/264/268/273 共117项 + 图片导出关键 Round161/164/265/267/270/271/272 共110项"
-      },
-      "round274DndMapWorkflowStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4,
-        "scope": "D&D 模板字段映射实时状态、正式安全校验复用、规则页完成度、键盘/下一项流程契约"
-      },
-      "round274DndMapWorkflowBrowser": {
-        "state": "pass",
-        "passed": 18,
-        "total": 18,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "2/7→7/7 映射进度、PC 已填/可导出拆分、危险坐标即时提示、坐标规范化、下一项未完成、保存后规则页完成度刷新、44px 触控"
-      },
-      "stage102TargetedBrowser": {
-        "state": "pass",
-        "passed": 245,
-        "total": 245,
-        "scope": "D&D Round242/264/268/273/274 共135项 + 图片导出 Round161/164/265/267/270/271/272 共110项"
-      },
-      "round275DndMapBatchProfileStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4,
-        "scope": "D&D 分组映射、批量坐标、同版配置复用与设置持久化契约"
-      },
-      "round275DndMapBatchProfileBrowser": {
-        "state": "pass",
-        "passed": 20,
-        "total": 20,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "身份3项/战斗4项分组、批量7/7、同版配置复用、危险配置当前模板重新校验、44px触控"
-      },
-      "stage103TargetedBrowser": {
-        "state": "pass",
-        "passed": 265,
-        "total": 265,
-        "scope": "D&D Round242/264/268/273/274/275 共155项 + 图片导出 Round161/164/265/267/270/271/272 共110项"
-      },
-      "round276DndExtendedMapStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4,
-        "scope": "D&D 技能/装备扩展字段候选、保护区、v2 profile 与兼容性契约"
-      },
-      "round276DndExtendedMapBrowser": {
-        "state": "pass",
-        "passed": 26,
-        "total": 26,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "搜索/批量扩展映射、保护区拒绝、v2 配置、真实合成 XLSX 技能/装备写入回读与跨 PC 复用"
-      },
-      "stage104TargetedBrowser": {
-        "state": "pass",
-        "passed": 291,
-        "total": 291,
-        "scope": "D&D Round242/264/268/273/274/275/276 共181项 + 图片导出 Round161/164/265/267/270/271/272 共110项"
-      },
-      "stage104DndTargetedBrowser": {
-        "state": "pass",
-        "passed": 181,
-        "total": 181,
-        "scope": "D&D 模板设置、六属性、七项身份/战斗、分组/批量/复用、技能/装备扩展映射"
-      },
-      "round277DndLargeMapStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4,
-        "scope": "大量扩展候选容量、状态/分组筛选、拼音搜索、当前结果批量选择契约"
-      },
-      "round277DndLargeMapBrowser": {
-        "state": "pass",
-        "passed": 20,
-        "total": 20,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "160技能+重名字段+装备的大量映射管理、拼音/冲突/分组/状态筛选和批量选择"
-      },
-      "stage105DndTargetedBrowser": {
-        "state": "pass",
-        "passed": 201,
-        "total": 201,
-        "scope": "Round242/264/268/273/274/275/276/277 D&D current-version browser regression"
-      },
-      "stage105TargetedBrowser": {
-        "state": "pass",
-        "passed": 311,
-        "total": 311,
-        "scope": "D&D 201/201 + image-export regression 110/110"
-      },
-      "round278DndSequenceStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4,
-        "scope": "连续坐标候选控件、当前筛选已加入字段范围、向下/向右步长与不自动保存契约"
-      },
-      "round278DndSequenceBrowser": {
-        "state": "pass",
-        "passed": 20,
-        "total": 20,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "从首个映射取起点、纵向/横向步长、公式格与不存在格继续阻断、候选不自动保存"
-      },
-      "stage106TargetedBrowser": {
-        "state": "pass",
-        "passed": 331,
-        "total": 331,
-        "scope": "D&D 221/221 + image-export regression 110/110"
-      },
-      "stage106DndTargetedBrowser": {
-        "state": "pass",
-        "passed": 221,
-        "total": 221,
-        "scope": "Round242/264/268/273/274/275/276/277/278"
-      },
-      "imageExportTargetedBrowserStage106": {
-        "state": "pass",
-        "passed": 110,
-        "total": 110,
-        "scope": "Round161/164/265/267/270/271/272"
-      },
-      "round279DndGridSequenceStatic": {
-        "passed": 4,
-        "total": 4,
-        "state": "pass",
-        "scope": "二维坐标候选：分列/分行模式、每组项数、换组步长与安全校验"
-      },
-      "round279DndGridSequenceBrowser": {
-        "passed": 20,
-        "total": 20,
-        "state": "pass",
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "二维候选列优先/行优先、公式格阻断、44px 控件与无页面横向溢出"
-      },
-      "dndTargetedBrowserStage107": {
-        "passed": 241,
-        "total": 241,
-        "state": "pass",
-        "scope": "Round242/264/268/273/274/275/276/277/278/279"
-      },
-      "imageExportTargetedBrowserStage107": {
-        "passed": 110,
-        "total": 110,
-        "state": "pass",
-        "scope": "Round161/164/265/267/270/271/272"
-      },
-      "targetedChromiumStage107": {
-        "passed": 351,
-        "total": 351,
-        "state": "pass"
-      },
-      "round280DndSpecialSequenceStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4,
-        "scope": "蛇形与显式多区块模式、区块总数一致性与安全校验契约"
-      },
-      "round280DndSpecialSequenceBrowser": {
-        "state": "pass",
-        "passed": 26,
-        "total": 26,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "蛇形完整/不完整尾组、多区块独立起点/跨工作表、区块总数拒绝、44px触控与不自动保存"
-      },
-      "stage108DndTargetedBrowser": {
-        "state": "pass",
-        "passed": 267,
-        "total": 267,
-        "scope": "Round242/264/268/273/274/275/276/277/278/279/280 D&D current-version browser regression"
-      },
-      "stage108ImageExportTargetedBrowser": {
-        "state": "pass",
-        "passed": 110,
-        "total": 110,
-        "scope": "Round161/164/265/267/270/271/272 image-export regression"
-      },
-      "stage108TargetedBrowser": {
-        "state": "pass",
-        "passed": 377,
-        "total": 377,
-        "scope": "D&D 267 + image export 110"
-      },
-      "round281DndMapReviewStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4,
-        "scope": "D&D 映射复核台、会话级复核指纹、最终正式校验不绕过、PC 子弹窗模态生命周期契约"
-      },
-      "round281DndMapReviewBrowser": {
-        "state": "pass",
-        "passed": 22,
-        "total": 22,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "集中复核摘要/筛选/逐项复核/坐标变化失效/定位原输入/不回显PC值/会话级状态/子弹窗焦点层级"
-      },
-      "stage109DndTargetedBrowser": {
-        "state": "pass",
-        "passed": 289,
-        "total": 289,
-        "scope": "Round242/264/268/273/274/275/276/277/278/279/280/281 D&D current-version browser regression"
-      },
-      "stage109ImageExportTargetedBrowser": {
-        "state": "pass",
-        "passed": 110,
-        "total": 110,
-        "scope": "Round161/164/265/267/270/271/272 image-export regression"
-      },
-      "stage109TargetedBrowser": {
-        "state": "pass",
-        "passed": 399,
-        "total": 399,
-        "scope": "D&D 289 + image export 110"
-      },
-      "round282DndExportPreflightStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4,
-        "scope": "D&D 导出前覆盖汇总、阻断项、统一入口、保护区与确认前不下载契约"
-      },
-      "round282DndExportPreflightBrowser": {
-        "state": "pass",
-        "passed": 22,
-        "total": 22,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "安全/阻断预检查、modal/inert、确认前无下载、首次绑定统一检查、identity-only XLSX 写入"
-      },
-      "stage110DndTargetedBrowser": {
-        "state": "pass",
-        "passed": 311,
-        "total": 311,
-        "scope": "Round242/264/268/273/274/275/276/277/278/279/280/281/282 D&D current-version browser regression"
-      },
-      "stage110ImageExportTargetedBrowser": {
-        "state": "pass",
-        "passed": 110,
-        "total": 110,
-        "scope": "Round161/164/265/267/270/271/272 image-export regression"
-      },
-      "stage110TargetedBrowser": {
-        "state": "pass",
-        "passed": 421,
-        "total": 421,
-        "scope": "D&D 311 + image export 110"
-      },
-      "round283DndPostBuildStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4
-      },
-      "round283DndPostBuildBrowser": {
-        "state": "pass",
-        "passed": 16,
-        "total": 16,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "计划写入回读、非目标 package 部件保真、计划外单元格篡改与回读不一致拒绝"
-      },
-      "dndTargetedChromium": {
-        "state": "pass",
-        "passed": 327,
-        "total": 327,
-        "scope": "Round242/264/268/273–283 current-version D&D chain"
-      },
-      "imageExportTargetedChromium": {
-        "state": "pass",
-        "passed": 110,
-        "total": 110,
-        "scope": "Round161/164/265/267/270/271/272"
-      },
-      "targetedChromiumTotal": {
-        "state": "pass",
-        "passed": 437,
-        "total": 437
-      },
-      "round284DndAcceptanceEvidenceStatic": {
-        "state": "pass",
-        "passed": 4,
-        "total": 4,
-        "scope": "匿名验收证据结构、导出成功后记录、会话级保存、模态生命周期"
-      },
-      "round284DndAcceptanceEvidenceBrowser": {
-        "state": "pass",
-        "passed": 16,
-        "total": 16,
-        "viewports": [
-          390,
-          1280
-        ],
-        "scope": "匿名隐私、人工四项复核、JSON 下载、模态层级与触控尺寸"
-      },
-      "stage112DndTargetedBrowser": {
-        "state": "pass",
-        "passed": 343,
-        "total": 343,
-        "scope": "Round242/264/268/273/274/275/276/277/278/279/280/281/282/283/284 D&D current-version browser regression"
-      },
-      "stage112ImageExportTargetedBrowser": {
-        "state": "pass",
-        "passed": 110,
-        "total": 110,
-        "scope": "Round161/164/265/267/270/271/272 image-export regression"
-      },
-      "stage112TargetedBrowser": {
-        "state": "pass",
-        "passed": 453,
-        "total": 453,
-        "scope": "D&D 343 + image export 110"
-      },
-      "round285PlanDefaultTimeStatic": {
-        "state": "pass",
-        "passed": 6,
-        "total": 6,
-        "scope": "计划默认具体时间、手动新安排继承、移动不重置、单次覆盖、一键周期排期联动与版本历史"
-      },
-      "round285PlanDefaultTimeBrowser": {
-        "state": "pass",
-        "passed": 72,
-        "total": 72,
-        "viewports": [
-          320,
-          375,
-          390,
-          430,
-          768,
-          1024,
-          1280,
-          1440
-        ],
-        "scope": "Stage113 计划默认具体时间功能在 Stage114 版本更新后重新回归，无产品逻辑变化"
-      },
-      "round141PcArchiveBrowserHotfix": {
-        "state": "local-system-chromium-pass-github-actions-rerun-pending",
-        "viewports": [
-          320,
-          390,
-          1440
-        ],
-        "densities": [
-          "compact",
-          "standard",
-          "relaxed"
-        ],
-        "geometryCasesPassed": 9,
-        "longContinuationViewportsPassed": 3,
-        "scope": "PC 完整档案双栏导出隔离 Chromium 夹具直接注入当前生产 moduleRuleDisplay；长技能续页继续覆盖",
-        "rootCause": "测试夹具依赖漂移；产品运行时本身存在 moduleRuleDisplay，不是用户页面或导出运行时故障"
-      },
-      "userReturnedSyntheticV291": {
-        "state": "reviewed",
-        "source": "pl-synthetic-browser-result (15).zip",
-        "siteVersion": "8.1.12.291",
-        "nativeSyntheticIntegrationPassed": 13,
-        "nativeSyntheticIntegrationTotal": 13,
-        "blockingFailure": "Round141 isolated Chromium fixture ReferenceError: moduleRuleDisplay is not defined",
-        "conclusion": "CI fixture dependency drift; Stage113 product runtime not implicated"
-      }
+    "code": {
+      "status": "stage168-backup-list-code-complete-ci-pending",
+      "stage165": "完成全站中文文案三轮计划中的第三轮源码整改。修正模组高级工具残缺的功能说明；对设置、PC、计划、模组编辑与导出帮助文本增加安全折行，保留原有长文本的内容和操作语义。新增七项 Stage165 静态测试并加入 Actions 门禁；新增 320、375、390、430、768、1024、1280、1440px × mist/tomato/night 主题 × 七主页面的合成档案 Chromium 检查，同时覆盖设置关闭、隐私切换、高级工具返回。全量 Node 1429/1429 PASS、20 个内嵌脚本语法 PASS、YAML 358 步解析 PASS、v8.1.12.343/schema26 发行预检 PASS。执行环境 Chromium 启动受系统套接字权限限制，故真实视觉与交互仍待 GitHub CI。未改 schema26、存储恢复代码、备份格式、用户个人档案与历史发布记录（2026-11-11）。",
+      "stage164": "修改 index.html 中 34 组以及 module-tools.html 中 15 组应用提示，涉及导出图片、图库、Excel 导入、统计来源、计划关联、草稿与更新以及高级工具。修订语句重点为一事一句、说明已保存与未保存，下载请求不冒充落盘完成。新增 7 项专项静态测试并加入 GitHub CI，修订 6 项依赖旧字句的回归断言。全量 Node 1422/1422 PASS，HTML 内嵌 19 个脚本语法通过、Workflow YAML 356 步解析、v8.1.12.342/schema26 发行预检通过。沿用 Stage163 五宽度 Chromium 文案与溢出检查；schema26、存储格式、数据操作路径、历史版本及用户自填内容均未变动。正式站与手机仍待验收（2026-11-11）。",
+      "stage163": "修改 index.html 与 module-tools.html 应用自带说明文案，完成 2 处 PC 空页面提示修订、主界面 51+37 组短句调整，以及模组工具 6 处文案与 2 个筛选标签调整；保留旧版历史、导入模板和用户自填资料。新增 5 项 UI 文案静态测试，并同步更新 6 项依赖旧文案的测试断言。全量 Node 1415/1415 PASS；Workflow YAML 355 步解析、v8.1.12.341 发行预检均通过。未变动 schema26、实际用户数据、导入与存储执行路径。发布候选为 v8.1.12.341；真实浏览器、手机和正式部署等待验收（2026-11-11）。",
+      "stage162": "自动备份设置区将查看位置和重新选择并列。受授权的桌面目录模式使用现有只读备份清单，选择新文件夹时使用原位置作为原生 picker 起点；更换前确认旧文件保留，测试备份失败则恢复旧目标和自动备份设置。受浏览器下载管理限制的模式改用查看下载位置、修改浏览器下载目录的真实操作指引，禁止声称网页能直接启动操作系统文件管理器。自动备份完成提醒改为查看备份位置，自动下载请求保留独立重试按钮；尚未落盘的准备状态保留手动下载。新增 8 项 Node 专项（包含取消重选和失败回滚隔离模拟）以及 390/1024px 回退模式、1024px 固定目录模式的 Chromium CI。全量 Node 1410/1410 PASS（Stage161 1402/1402），真实 Chromium/真机/正式部署待执行；schema26 不变（2026-11-11）。",
+      "stage161": "模组档案菜单中 stopPropagation 阻止了 document 上统一的 data-module-tool 点击处理，现移除该冗余拦截；保持菜单外关闭和自动关闭。七项动作沿用原有处理，无档案结构或存储操作改变。新增七动作分派隔离测试及 768/1024/1440 Chromium CI 点击脚本，相关工作流失败参与最终门禁。Stage161 全量 Node 1402/1402 PASS（比 Stage160 增加 5 项）、YAML 351 步解析与发行预检通过。旧版源码 v336 正式站已复现故障；新版本 GitHub Chromium、真机及部署尚未验收（2026-11-10）。",
+      "stage160": "模组工具桌面／手机入口与五列 Canvas 渲染已实现，直接复用当前模组数据、规则、评分和跑团记录 KP／PL 统计索引。长备注跨页拆分，当前筛选／全部档案、密度与隐私备注开关、图片实时预览与统一下载流程已接入。全量 Node 1397/1397 PASS（新增专项 5/5）、Python AST 83 文件 PASS、Workflow YAML 解析 PASS、发行预检 PASS；本地 @napi-rs/canvas 合成 PNG 目视检查完成。GitHub Synthetic 新增四视口实际 Chromium 图片导出门禁，尚待执行；真实设备待验，schema26 不变（2026-11-10）。",
+      "stage159": "Stage158 GitHub Chromium Round88 共 28 个检查，1 项失败：768px 设置页 exportBtn 被判定裁切或不可触达。现将 761–1023px 三列备份操作调整为两列，恢复备份操作占完整第二行；Round88 记录按钮宽度/右缘、主内容与网格宽度、实际网格列数，失败时留合成截图。Stage159 本机全量 Node 1392/1392 PASS、Python AST 83 文件 PASS、YAML 解析及发行预检 PASS（2026-11-04）；schema26 不变。真实 Chromium 待验。",
+      "stage158": "Round88 在真实页面展开其他导入与导出后触发原生文件选择器，校验目标 input；并行等待点击与 filechooser，增强匿名失败诊断；Chromium 流水线单项失败后继续采集后续测试并在最终门禁失败。全套 Node 1391/1391 PASS、Python AST 83 文件 PASS、发行预检 PASS（2026-11-04）。未修改业务数据或 schema26。",
+      "stage157": "Round162 测试利用 Playwright click 开启 PC/计划编辑器、page.go_back 执行真实浏览器返回，移除 history.back 拦截并记录 popstate。全套 Node 1389/1389 PASS、Python AST PASS、发行预检 PASS（2026-11-04）；业务代码和 schema 未修改。",
+      "stage156": "Round162 真正从空白新标签页导航 index.html，不让测试专用 bootstrap 页面进入前进/返回历史；仅扩展 synthetic_browser_origin 的可选 bootstrap 参数，其他测试保留旧默认行为；新增 Navigation API 可用时的历史条目诊断。全套 Node 1389/1389 PASS（2026-11-04），含新增独立运行的无导航 helper 测试。真实 Chromium 结果待验。",
+      "stage155": "将 Round162 由 set_content 改为对本地 HTTP 正式入口 index.html 的实际导航；测试添加历史基线、弹窗 guard 标记与失败现场；旧模态标记无来源标识时不再提早跳过 pushState；更新 Round312 旧套件源站校验契约。全套 Node 1388/1388 PASS（2026-11-04）；真实 Chromium 待执行。",
+      "stage154": "弹窗复用历史条目增加来源标记；匿名诊断、ZIP 核验向导更新测试断言；新增基础历史条目不被覆盖的隔离回归。全套 Node 1387/1387 PASS（2026-11-04，隔离工程）；schema26 未更改。",
+      "stage153": "244 Node 测试文件，4组 352+359+347+327=1385/1385 PASS；14/14 Stage153 专项 PASS（其中2项实际运行失败证据生成脚本）；GitHub CI 两关键 workflow 添加前置完整日志/依赖门禁；schema26不变",
+      "schema": "schema26 unchanged",
+      "dataCompatibility": "Stage160 新增只读模组归档表图片导出。只添加一个本机图片选项偏好 localStorage 键；不回写模组、关联桌次、PC 附件、备份数据或 schema26；未使用用户私人存档。",
+      "stage166": "依据用户第29份 CI 证据（commit ddeb48ca472356a566f8160d8904c413e1d8b5ac），ModuleToolbarActions、BackupLocationActions、UICopyStage163、ResponsiveCopyStage165 均在 page.goto(index.html) 抛出 Download is starting。共同根因为合成测试本地 Node HTTP 服务器将 .html 以 application/octet-stream 返回。修复 MIME 类型（HTML、JS、JSON、图片等），增加 HTTP 文档导航预检，补齐 Round290 tee 管道退出码并计入最终门禁。修复不改变应用业务数据、备份格式、schema26。Stage165 报告的其他已通过项目仍按原证据留存。新版 CI 和真实手机结果尚未执行。 Round290 若点击超时，额外保存点击目标、命中元素、dialog Modal 状态的匿名截图与诊断 JSON，避免下一轮缺少根因证据。HTTP 四项专项及全量 Node 实际 1433/1433 PASS（四组 374+360+337+362）。",
+      "stage167": "第30份 CI 报告 commit 7c68ea0552bfbd94f006b065e99ba922f8ea0373：五个测试失败，其中 2 个确实存在点击遮挡风险，3 个测试入口未按现行 UI 操作。修复批量菜单关闭守卫和原生 showModal 对话框 modal inert 管理；测试改为点击手机侧栏设置、展开备份说明、在主站同源 iframe 内打开高级工具。新增 5 项 Node 守卫测试并加入 GitHub Actions。未更改用户数据存储/恢复/schema26。GitHub Chromium/真机待运行。 本地 Node 全量 1438/1438 PASS（原 Stage166 1433/1433，新增 Stage167 5 项），HTML 3 文件共 20 段内嵌 JS 语法通过，83 个 Python 文件解析通过，3 个 YAML 工作流通过，发布预检通过。",
+      "stage168": "新增只读定位文件夹，备份摘要直接展示，移除重复读取入口；schema26 不变。 Node 全量 1441/1441 通过（新增3项），备份专项11/11通过。",
+      "rc06": "版本递增、缓存与版本记录同步，schema26 保持不变；最终结果见本轮外部报告。"
+    },
+    "browser": {
+      "local": "RC05 历史专项已通过；RC06 最终证据见候选外部报告。",
+      "github": "RC06 尚未执行 GitHub Actions。",
+      "upstreamFailure": "Stage166 HTTP MIME 故障不再复发；第30份报告为 5 个独立用例失败，2 项点击遮挡、3 项测试入口失效，不可视为同一上游错误。"
     },
     "realDevice": {
       "state": "targeted-checks-pending",
-      "generalBaselineInherited": true,
       "pending": [
-        "v8.1.12.291 开团计划默认具体时间：真实手机/桌面拖入周历、单次时间修改与“应用到已有安排”触控复核",
-        "v8.1.12.290 真实 D&D 模板：完成 Excel/WPS 四项人工复核并下载匿名验收 JSON",
-        "v8.1.12.288 D&D 导出前检查在真实模板上的 Windows 浏览器与 Excel/WPS 针对性复核",
-        "真实 D&D 模板大量技能/装备映射保存、重开、跨 PC 配置复用与 Excel/WPS 导出复核",
-        "v8.1.12.270-v8.1.12.288 图片导出极端内容与 HO 5/1 手机触控针对性复核"
+        "实际手机浏览器筛选/键盘/弹层",
+        "旧备份 ZIP 导入+刷新+二次导出对比",
+        "真实用户历史 IndexedDB 不可读配置",
+        "实际执行状态：未执行；targeted-checks-pending 仅是历史状态枚举"
       ]
     },
     "release": {
-      "state": "candidate-local-gates-pass-github-synthetic-rerun-pending",
-      "productionPackage": "built-locally-after-preflight-pass",
-      "productionSite": "not-verified-as-v8.1.12.292",
-      "testSite": "not-verified-as-v8.1.12.292",
-      "artifactNames": [
-        "Stage114_完整候选工程.zip",
-        "Stage114_正式仓库完整同步包.zip",
-        "Stage114_测试仓库完整同步包.zip",
-        "Stage114_测试证据与SHA256.zip"
-      ]
+      "status": "hold-production-not-deployed-pending-test-site-and-real-device",
+      "artifactNames": [],
+      "reason": "RC06 当前指纹原生、完整产品与正式 CI 待验。",
+      "blockingReason": "RC06 current source and product gates pending"
     }
   },
   "workstreams": {
-    "coreProduct": {
-      "scopeProgressPercent": 100,
-      "code": "complete-for-stage114-ci-hotfix-scope",
-      "automatedTests": "Stage114 full Node 1036/1036; Round141 local Chromium 9 geometry + 3 long-continuation viewports PASS; Round285 72/72; GitHub chromium-synthetic rerun pending",
-      "realDevice": "accepted-baseline + stage113-targeted-check-pending",
-      "release": "candidate",
-      "stage113Scope": "plan-default-exact-time-and-independent-occurrence-overrides",
-      "stage114Scope": "synthetic-round141-dependency-drift-hotfix-no-product-runtime-change"
+    "interfaceCopy": {
+      "scope": "七个主页面及设置、模组高级工具中的高频系统说明；历史版本记录和用户自填数据保持原样",
+      "code": "三轮计划源码整改 3/3 完成：第一轮主页面 88 组与模组工具 6 组；第二轮新增 49 组；第三轮修正一处残句并加强设置、PC、模组、计划、导出说明的窄屏折行，不更改数据语义。",
+      "node": "全量 Node 1429/1429 PASS，其中新增第三轮静态合同 7/7；HTML 内嵌脚本 20 个语法 PASS；工作流 YAML 358 步解析 PASS；正式发行预检 PASS",
+      "githubChromium": "加入八宽度（320/375/390/430/768/1024/1280/1440px）与三主题、七主页面的实际 Chromium 检查，同时覆盖设置与隐私及高级工具，含最终失败门禁，等待 GitHub Actions；浏览器启动受本地权限阻止，真实视觉未通过验收。",
+      "realDevice": "待核对实际手机长文折行、弹窗底部及读屏",
+      "release": "Stage165 v8.1.12.343 候选未部署"
     },
-    "backupRecoveryMigration": {
-      "scopeProgressPercent": 100,
-      "code": "complete",
-      "automatedTests": "accepted-baseline",
-      "realDevice": "accepted",
-      "release": "stable-maintenance"
+    "externalBackupLocation": {
+      "code": "Stage168 备份摘要与只读文件夹定位",
+      "node": "11/11 专项、1441/1441 全量 PASS",
+      "githubChromium": "新版待复验",
+      "realDevice": "Windows 原生选择器待验",
+      "release": "Stage168 候选未部署"
+    },
+    "nielsenUsability": {
+      "settingsActionModel": 95,
+      "backupTerminology": 100,
+      "versionProgressiveDisclosure": 100,
+      "planSaveSemantics": 100,
+      "typographyReadability": 95,
+      "auxiliaryPageConsistency": 95,
+      "privacyShareClarity": 100,
+      "desktopQuickRail": 100,
+      "associationStateRecognition": 100,
+      "longTaskFeedback": 90,
+      "disabledReason": 92,
+      "deleteUndoModel": 99,
+      "cardInformationReduction": 95,
+      "githubBrowser": 0,
+      "realDevice": 0,
+      "calendarCompactReadability": 95,
+      "helpReduction": 95
+    },
+    "colorSystem": {
+      "code": 100,
+      "staticContract": 100,
+      "githubBrowser": 0,
+      "realDevice": 0
+    },
+    "searchAssociation": {
+      "code": 100,
+      "staticContract": 100,
+      "githubBrowser": 0,
+      "realDevice": 0
+    },
+    "freshIndexedDbRestore": {
+      "code": 100,
+      "userIssueRetest": "pending after deployment"
     },
     "imageExport": {
-      "scopeProgressPercent": 100,
-      "stage91Scope": "source-preview-unification",
-      "code": "complete-for-stage99-scope",
-      "automatedTests": "Stage111 full Node 1026/1026 + image targeted Chromium 110/110 passed",
+      "automatedTests": "Stage161 全量 Node 1402/1402 PASS，包含 Stage160 五列图片专项与新增菜单事件合同 5/5；YAML、发行预检 PASS。实际 Chromium 菜单点击已加入 GitHub CI，尚无本版本 CI 结果，不得将 Node 通过计为浏览器通过。",
       "realDevice": "targeted-check-pending",
-      "release": "candidate",
-      "completedCapabilities": [
-        "隐私导出",
-        "自动分页与单张长图",
-        "实时预览",
-        "最终统一预览",
-        "源预览适应宽度与原尺寸查看",
-        "导出能力清单",
-        "PL／HO 两列/三列非均分布局",
-        "分组跨列直接拖拽",
-        "自动分页与单张长图预览保留拖拽层",
-        "跑团整理导出标题区减法精简",
-        "七类主要图片导出设置文案第二轮统一减法",
-        "统一最终预览隐私状态简化",
-        "必要 Log 地址公开风险提示保留",
-        "无眉题紧凑导出头部",
-        "跑团整理成品头部收紧",
-        "年度排期顶部重复图例移除",
-        "整合回顾顶部信息压缩",
-        "PC 图库与空经历程序说明移除",
-        "年度排期消除旧头部预留空白",
-        "PC／模组完整档案按真实内容高度收缩",
-        "单桌回顾结果区去掉操作说明并收紧高度",
-        "PL／KP 分组卡与条目高度同步压缩",
-        "跑团整合回顾行距与卡片间距按密度联动",
-        "单桌回顾长 PC／HO 元信息按真实换行高度完整绘制",
-        "单桌回顾长 Log 标题与 URL 测量/绘制一致且不再限制 URL 两行",
-        "整合回顾长 Log 标题完整换行并参与真实高度测量",
-        "整合回顾单桌少数据画布取消 620px 人工空白",
-        "PC／模组完整档案稀疏内容最低高度继续收缩到 420px",
-        "PC／模组连续长图头部与分页版统一去除重复字段"
-      ],
-      "remaining": [
-        "真实手机与桌面的极端内容视觉/触控针对性验收；代码与自动化主线已在 Stage99 收口"
-      ],
-      "stage92Scope": "ho-kp-free-column-drag",
-      "stage94Scope": "organizer-copy-reduction-and-header-compaction",
-      "stage95Scope": "organizer-copy-reduction-second-pass",
-      "stage96Scope": "all-major-image-export-copy-reduction-and-version-consistency",
-      "stage97Scope": "export-output-density-and-header-compaction",
-      "stage98Scope": "output-internal-density-second-pass",
-      "stage99Scope": "extreme-content-closeout",
-      "stage100Scope": "synthetic-browser-contract-maintenance-no-product-layout-change"
+      "moduleArchiveImagePending": "mobile tools sheet, inline privacy switch and final PNG download"
     },
-    "multiRule": {
-      "scopeProgressPercent": 80,
-      "code": "active",
-      "automatedTests": "broad-coverage",
-      "realDevice": "partial-current-version",
-      "release": "active"
+    "backupRecoveryP0": {
+      "codeGuard": "post-reload auditing implemented",
+      "node": "targeted 4/4 PASS",
+      "realBackupComparison": "待获取恢复后的 ZIP",
+      "realBrowserRestore": "未验收",
+      "production": "阻断"
     },
-    "dndTemplateFill": {
-      "scopeProgressPercent": 90,
-      "code": "six-abilities + seven identity/combat fields + scalable extended mapping + candidate helpers + review console + pre/post export verification + anonymous acceptance evidence",
-      "automatedTests": "Stage112 full Node 1030/1030; D&D Chromium 343/343; image export Chromium 110/110; Round284 4/4 + 16/16",
-      "realDevice": "anonymous-evidence-and-real-template-targeted-check-pending",
-      "release": "partial-candidate",
-      "remaining": [
-        "真实 D&D 用户模板的大量技能/装备输入格逐项确认与 Excel/WPS 位置验收",
-        "使用 Stage112 匿名验收 JSON 完成至少一份真实 Excel 与 WPS 双环境闭环",
-        "验证集中复核台在几十项映射下的真实键盘/手机效率",
-        "Windows 浏览器保存/重开/跨 PC 配置复用真机复核"
-      ],
-      "stage93Scope": "per-pc-template-bind-and-direct-export",
-      "completedCapabilities": [
-        "六属性安全模板回填",
-        "未绑定模板时明确显示‘设置 D&D 角色卡模板’",
-        "模板按 PC 与 D&D 版次保存为本机附件",
-        "保存 PC 后后续导出直接复用模板，不再每次弹文件选择",
-        "切换版次或模板缺失时重新要求设置",
-        "用户原始模板不内置公开仓库",
-        "七项身份／战斗字段支持按当前模板人工确认输入格坐标",
-        "已确认映射随 PC 模板本机附件保存并进入完整备份元数据",
-        "直接导出时六属性与已映射身份／战斗字段一起回填",
-        "公式格、标签格、重复坐标、不存在坐标拒绝映射",
-        "不读取或保存核对过程中的其他单元格内容",
-        "模板字段映射实时显示已核对／PC 已填／本次可导出数量",
-        "公式格、标签格、重复与不存在坐标在保存前即时提示",
-        "支持回车顺序核对与“下一项未完成”定位",
-        "规则数据页显示模板字段映射完成度，未绑定模板时禁用映射入口",
-        "映射窗口不回显当前 PC 的实际字段值",
-        "身份／战斗字段按组核对",
-        "批量坐标粘贴",
-        "同版模板配置仅保存字段→坐标",
-        "复用配置在当前模板重新安全校验",
-        "技能与装备／资源字段可从当前 PC 搜索后主动加入模板映射",
-        "扩展字段必须明确指定工作表与输入格，未加入字段不改模板",
-        "扩展映射保护六属性／标签区域并拒绝公式格、重复格和不存在格",
-        "同版模板配置升级为 dnd-map-v2 并兼容旧 dnd-map-v1",
-        "导出仅写入已映射且当前 PC 有值的扩展字段",
-        "合成 XLSX 已验证察觉、隐匿与长剑扩展字段写入回读及跨 PC 配置复用",
-        "扩展映射候选与模板配置容量提升到 220，覆盖现有 PC 技能上限",
-        "技能/装备搜索复用全站拼音与首字母搜索",
-        "支持按分组、未完成、已映射、本次可导出、PC 已填写和冲突筛选",
-        "支持仅对当前筛选结果批量加入或取消映射",
-        "重名扩展字段单独标为冲突并继续禁止直接映射",
-        "筛选状态下下一项未完成只在当前可见项目中移动",
-        "连续坐标辅助仅作用于当前可见且已加入的扩展字段",
-        "支持指定工作表、起始格、向下/向右方向与步长生成坐标候选",
-        "支持从首个已映射项取起点并默认只填空白坐标",
-        "候选生成不自动保存，公式格/保护区/重复目标/不存在格继续由正式校验阻断",
-        "二维坐标规律辅助支持先向下填满后换列",
-        "二维坐标规律辅助支持先向右填满后换行",
-        "二维模式可设置每组项数、组内步长与换组步长",
-        "二维候选仍逐项进入公式格/保护区/重复目标/存在性校验",
-        "蛇形坐标候选支持换列与换行并按实际尾组反向",
-        "多区块候选支持每块独立工作表、起始格和项数",
-        "多区块项数必须与当前已加入字段数一致，避免静默错位",
-        "特殊布局候选仍逐项进入公式格/保护区/重复目标/存在性校验",
-        "集中复核台统一显示字段／工作表／坐标／校验结果／本次导出状态",
-        "支持只看待处理、未复核、本次可导出和已核对项目",
-        "合法映射可逐项或按当前筛选标记复核，坐标变化后复核指纹自动失效",
-        "复核标记仅存在当前映射窗口，不写入 PC、模板配置或完整备份",
-        "复核定位会恢复被筛选隐藏的目标、展开分组并聚焦原坐标输入",
-        "D&D 来源预览、模板映射与 Insane 预览纳入统一模态焦点生命周期",
-        "正式生成 D&D Excel 前汇总六属性、身份／战斗、技能和装备／资源覆盖",
-        "公式格、保护区、重复目标、不存在格等阻断项会禁止最终生成",
-        "首次设置模板和后续直接导出统一经过最终预检查，确认前不触发下载",
-        "固定身份／战斗映射不能覆盖六属性已保护输入格",
-        "六属性为空时允许仅写入已安全映射的身份／战斗或扩展字段",
-        "生成后的 D&D XLSX 会在下载前重新解析全部计划写入格并核对实际值",
-        "被修改工作表除计划目标格外的 XML 必须与原模板一致",
-        "样式、图片、drawing、关系等非目标 package 部件必须与原模板字节一致",
-        "计划外单元格变化、目标格结构变化或回读不一致会停止下载",
-        "成功生成 D&D Excel 后创建会话级匿名验收记录",
-        "匿名证据只记录版次/布局、覆盖数量、写前/写后检查状态，不包含 PC 名称、角色值、模板文件名或原 Excel 内容",
-        "支持记录 Excel/WPS 打开、写入位置正确、公式/图片/格式正常四项人工复核状态",
-        "匿名验收记录可下载为通用文件名 JSON；当前浏览器会话结束后不保留"
-      ],
-      "stage101Scope": "per-template-manual-identity-combat-cell-map-and-safe-fill",
-      "stage102Scope": "dnd-template-map-workflow-usability-and-live-validation",
-      "stage103Scope": "grouped-batch-reusable-template-mapping-foundation",
-      "stage104Scope": "extended-skill-resource-mapping-first-phase",
-      "stage105Scope": "large-skill-resource-mapping-management-and-conflict-filtering",
-      "stage106Scope": "sequential-coordinate-candidate-helper-for-large-mappings",
-      "stage107Scope": "two-dimensional-coordinate-candidate-helper-for-multi-column-skill-layouts",
-      "stage108Scope": "snake-and-explicit-multi-block-coordinate-candidate-helper",
-      "stage109Scope": "mapping-review-console-and-managed-submodal-focus",
-      "stage110Scope": "final-export-preflight-and-blocking-safety-gate",
-      "stage111Scope": "post-build-xlsx-readback-and-package-fidelity-verification",
-      "stage112Scope": "anonymous-real-template-acceptance-evidence-and-manual-excel-wps-review"
+    "stage166CiCloseout": {
+      "code": "修正共享 synthetic HTTP 服务器的 HTML Content-Type，保留静态文件安全边界；Round290 不允许 tee 吞掉 Python 失败。",
+      "automated": "全量 Node 回归目标 1433/1433，含四项新增 HTTP MIME、管道失败门禁和四浏览器脚本入口测试。",
+      "githubChromium": "待验：四项之前因 Download is starting 被阻断的用例，以及 Round290 历史信息对话框关闭。",
+      "realDevice": "未执行",
+      "deployment": "未推送正式站"
     }
   },
-  "imageExportCapabilityRegistry": {
-    "selfIntroExportPanel": "个人偏好",
-    "statsExportPanel": "个人统计",
-    "plannerYearShowcasePanel": "全年排期",
-    "recordShowcaseBackdrop": "单桌回顾",
-    "entityShowcaseBackdrop": "PC／模组档案",
-    "recordsRecapBackdrop": "跑团记录整合回顾",
-    "hoExportComposerPanel": "PL／KP 跑团整理"
-  },
-  "knownOpenItems": [
-    "v8.1.12.291 开团计划默认具体时间：真实手机/桌面拖入周历、单次时间修改与“应用到已有安排”触控复核",
-    "v8.1.12.290 匿名验收证据链已通过合成浏览器；仍需真实 D&D 模板在 Excel/WPS 中完成四项人工复核并回传匿名 JSON",
-    "v8.1.12.289 D&D 生成后自检已通过合成工作簿，真实 Excel/WPS 模板仍需针对性复核",
-    "真实 D&D 模板大量技能/装备映射保存、重开、跨 PC 配置复用仍需真机复核",
-    "图片导出代码与自动化已收口，但极端内容和 HO 5/1 手机触控仍保留真实设备复核"
+  "notes": [
+    "Stage161：用户在正式站 v336 反映模组档案更多操作六项按钮无响应，云端 Chromium 隔离空档案场景复现评分体系不跳转；根因是菜单 stopPropagation 截断 document 事件委托。Stage161 代码已消除这段阻断，保留数据 schema26 并添加发布回归；未执行用户私人档案操作。",
+    "历史 STAGE*.md 仅表示当时快照。",
+    "Stage128 不改变 schema26；本轮继续 Nielsen P1，可用性改动不重写现有档案数据。",
+    "长任务反馈本轮先覆盖完整备份恢复链路；批量 Excel、深度检查等其余长任务继续下一批接入。",
+    "禁用原因本轮先覆盖迁移恢复与两类图片导出关键动作；全站其余 disabled 控件继续统一。",
+    "Stage129 批量 Excel 写入后的回读失败不再误清理已持久化档案与附件，允许人工检查。",
+    "Stage129 长任务状态覆盖批量 PC Excel 识别/保存/回读核对和档案完整性检查，仍待覆盖其他批量工具。",
+    "Stage130 PC/模组卡片的次要标签移入可展开区域；原始数据和导出逻辑不变。",
+    "Stage130 PL/模组/计划/记录撤销提示延后至保存成功，撤销失败时保留可重试入口；PC 含附件删除仍使用恢复点，不假装有无损撤销。",
+    "Stage130 跑团记录删除 saveState 失败时，关联 PL 的 updatedAt 同步回滚，原有档案未修改。",
+    "Stage131 PL紧凑卡、计划列表、跑团记录头部追加次要事实折叠；原始字段和导出规则未删改。",
+    "Stage131 PC删除前验证已关联图片原件；附件受恢复点保护时保留并明示；清理成功需回读，失败时尝试恢复并报告无法核实的环节。",
+    "Stage132 批量清理孤立图片/Excel 需先核验由用户选择的完整 ZIP；逐项比对原件 SHA-256、MIME、缩略图与完整元数据；30 分钟会话授权不写入存储，目标文件变化立即拒绝。",
+    "Stage132 清理对象仅限无主、未关联且不受历史恢复点保护的附件；版本化恢复点的历史原件不实施危险强制清理。",
+    "Stage132 PC 删除前额外核验快照 id 及附件版本清单 version=1，不能只凭创建函数未抛错就继续。",
+    "Stage132 缺少真机 Chromium 视觉验收，代码通过不等于线上已发布。",
+    "Stage133 独立模组工具与本机存储检查添加同格式匿名错误报告，报告不含原始异常消息和用户文件内容；未改档案结构。",
+    "Stage133 模组自动保存失败区分可回读与不能确认磁盘状态；持续显示已保存提示仅发生在实际 putdb 成功后。",
+    "Stage133 1157/1157 Node tests pass, 10 new Round303. Chromium file navigation blocked; isolated HTML 390/1280 layout smoke is not real-site acceptance.",
+    "Stage134 数据与备份保留备份/迁移原语与外部 ZIP 格式不变；普通入口集中导出/核验/恢复，旧格式导入与存储空间详情折叠。",
+    "Stage134 备份导出、精简导出、回读核验及手动空间统计显示真实阶段；失败通过 finally 解除工作锁，未验证的 ZIP 不获得恢复资格。",
+    "Stage134 3/3 planned sub-results delivered; attempted headless Chromium 390px file:/// screenshot timed out, not a visual pass. Stage135 fixed third-quarter scope documented in STAGE134_REPORT.md.",
+    "Stage135 首页帮助三步工作流 + 单独备份安全提醒；原来的四步固定展示契约更新为内容不丢失。",
+    "Stage135 PL 紧凑卡的个人资料和备注统一折叠，保留隐私掩码与原始资料/导出字段；无内容不渲染空折叠。",
+    "Stage135 紧凑月历按钮最小高度 38px、日期字号 12px、焦点可见、辅助读屏显示日期和桌数，视觉真机未验收。",
+    "Stage135 745 DOM IDs without duplicates, tinycss2 Stage135 style parsed; Chromium actual 390 screenshot attempted but timed out; no valid visual acceptance evidence.",
+    "Stage136 group-record delete rollback includes related PL timestamps; undo appears after main save, and group restore conflicts are atomic rather than partial.",
+    "Stage136 auxiliary tools include visible return route and 3-stage read-only storage check; no schema/ZIP/export change.",
+    "Four-round plan closes as a scheduled work-package sequence, not as 20/20 code-completion assertion; remaining items are explicitly carried into release acceptance backlog.",
+    "Stage136: 1184/1184 Node pass, 19/19 inline JS syntax pass, 0 duplicate HTML IDs across 3 pages, CSS parser shows no top-level errors. Chromium 390px timed out.",
+    "Stage137 修复最终 prepareTrashRestore(moduleRecords) 在冲突时部分恢复并丢失原回收入口；批量模组数据内部先预检。",
+    "Stage137 完整 ZIP 恢复在创建安全恢复点后核验返回值有效且 attachmentVersions.version=1；无主图片/Excel 清理拒绝使用其他标签页修改前的旧确认结果。",
+    "Stage137 Node 1193/1193 PASS; 3 pages inline syntax, DOM IDs and CSS parsed without errors; release preflight and ZIP evidence documented in STAGE137_REPORT.md.",
+    "Stage138 辅助工具首次读取统一档案失败时禁止进入空白可编辑状态，并保留匿名报错与返回入口。",
+    "Stage138 模组备份导入区分未写入、保存状态待核对和已确认提交；重置操作需父页面确认并回读保存内容。",
+    "Stage138 存储诊断超时、重复检查及结果部分失败有独立反馈；同类禁用原因统一；不修改 schema26。",
+    "Stage138: 1213/1213 Node 全量 PASS（Stage137 1193 + 本轮新增 20）；3 组隔离 DOM Chromium 排版未横向溢出，但没有真实站点/设备验收结果。",
+    "Stage139 八档断点作用域 CSS 及长中英文防溢出；月历逐日早中晚数量可读、周/月选择状态 aria；补充资料摘要有类型说明；帮助提醒本机数据备份，原始数据、导出及 schema26 未修改。实际跨端与真机验收单列。",
+    "Stage139 Node 1226/1226 PASS, 13 new targeted tests, 19/19 inline JS, 24 static DOM viewport/theme checks no document horizontal overflow; not a live-page or multi-data visual acceptance.",
+    "Stage140 修复已持久化的回收站恢复遇到页面刷新/回收清理故障时错误回滚内存、提示假失败；新增 16 项故障注入/发布门契约，保留 1226 项旧测试。",
+    "Stage140 提供仅可针对 PL-Life-Test 运行的只读 Chromium 8×3 网格验收脚本与 GitHub workflow_dispatch 工作流；无用户档案采集/截图；本次本地真实测试站运行失败，0/24 组，不可标记为通过。",
+    "Stage148: 修复 Round162 用户按浏览器 Back 关闭弹窗时的重复 history.back，新增拒绝关闭时恢复 history guard、Round162 防意外离站检查；不修改资料存储 schema 或 ZIP 格式。",
+    "Stage148 回归：239个Node测试文件分为80+80+79，390+429+510=1329/1329 PASS；原 Edge Profile、GitHub实际Round162及移动真机未验收。",
+    "Stage149: Round162 (20) confirms browser navigation to about:blank after Back in both 375 and 1280 widths; remove delayed programmatic history.back on modal close and reuse a base history slot. No schema or backup format changes.",
+    "Stage149: 240 Node test files, 1333/1333 PASS; YAML parsed with all 342 steps having one run/uses. Browser local same-origin blocked; GitHub Round162 actual run pending."
   ],
+  "sourceOfTruth": true,
+  "statusPolicy": {
+    "authoritativeFile": "CURRENT_PROJECT_STATUS.json",
+    "historicalStageReports": "not_current_status"
+  },
   "doNotInferCurrentStatusFrom": [
     "STAGE*.md",
-    "旧版进度百分比",
-    "单个历史验收报告"
-  ]
+    "historical reports",
+    "old release notes"
+  ],
+  "acceptedBaselines": {
+    "realDeviceGeneral": {
+      "state": "accepted",
+      "note": "existing accepted general real-device baseline; current release still needs targeted checks"
+    }
+  },
+  "nielsen20Audit": {
+    "scope": "code-completion estimates only; each item requires targeted real-device release validation",
+    "completeCode": 9,
+    "partialCode": 11,
+    "notStarted": 0,
+    "items": [
+      {
+        "no": 1,
+        "name": "设置底部操作按页面变化",
+        "codePct": 100
+      },
+      {
+        "no": 2,
+        "name": "数据与备份页面精简",
+        "codePct": 92
+      },
+      {
+        "no": 3,
+        "name": "版本记录简化",
+        "codePct": 100
+      },
+      {
+        "no": 4,
+        "name": "字体可读性整改",
+        "codePct": 95
+      },
+      {
+        "no": 5,
+        "name": "备份术语统一",
+        "codePct": 100
+      },
+      {
+        "no": 6,
+        "name": "开团计划保存语义",
+        "codePct": 100
+      },
+      {
+        "no": 7,
+        "name": "辅助页面设计系统",
+        "codePct": 95
+      },
+      {
+        "no": 8,
+        "name": "存储诊断用户化",
+        "codePct": 100
+      },
+      {
+        "no": 9,
+        "name": "全站错误报告统一",
+        "codePct": 95
+      },
+      {
+        "no": 10,
+        "name": "隐私与分享关系",
+        "codePct": 100
+      },
+      {
+        "no": 11,
+        "name": "长任务进度反馈",
+        "codePct": 90
+      },
+      {
+        "no": 12,
+        "name": "桌面快捷栏减负",
+        "codePct": 100
+      },
+      {
+        "no": 13,
+        "name": "档案关联状态标记",
+        "codePct": 100
+      },
+      {
+        "no": 14,
+        "name": "删除与撤销统一",
+        "codePct": 99
+      },
+      {
+        "no": 15,
+        "name": "禁用按钮原因",
+        "codePct": 92
+      },
+      {
+        "no": 16,
+        "name": "模组高级工具统一",
+        "codePct": 95
+      },
+      {
+        "no": 17,
+        "name": "卡片信息减量",
+        "codePct": 95
+      },
+      {
+        "no": 18,
+        "name": "首页/全局帮助精简",
+        "codePct": 95
+      },
+      {
+        "no": 19,
+        "name": "紧凑日历字体可读性",
+        "codePct": 95
+      },
+      {
+        "no": 20,
+        "name": "隐藏未开放语言选项",
+        "codePct": 100
+      }
+    ],
+    "currentBrowserAndRealDeviceAccepted": false
+  },
+  "fourRoundCloseout": {
+    "stageRange": [
+      133,
+      134,
+      135,
+      136
+    ],
+    "purpose": "四轮完成 Nielsen 20 项尚未完成的工程整改，不以自动化通过冒充真实设备和发布验收",
+    "rounds": [
+      {
+        "stage": 133,
+        "quarter": "1/4",
+        "scope": [
+          "7 辅助页面设计系统",
+          "9 错误报告统一",
+          "16 模组高级工具统一",
+          "15 禁用原因在辅助页补齐"
+        ],
+        "status": "current scope implemented; Node full regression passed; real browser and real-device pending"
+      },
+      {
+        "stage": 134,
+        "quarter": "2/4",
+        "scope": [
+          "2 数据与备份页面减法",
+          "11 长任务进度反馈全流程",
+          "15 全站禁用原因扩展"
+        ],
+        "status": "code scope delivered (3/3); Round304 11/11 and full Node 1168/1168 PASS; Chromium and real device pending"
+      },
+      {
+        "stage": 135,
+        "quarter": "3/4",
+        "scope": [
+          "4 全站字体可读性",
+          "17 卡片信息层级",
+          "18 全局帮助",
+          "19 紧凑日历"
+        ],
+        "status": "code scope implemented across all four tasks; Node full 1177/1177 PASS; actual browser/real-device pending. Conservative targets 90/90/90/85, not previous 95/95/95/90 goals."
+      },
+      {
+        "stage": 136,
+        "quarter": "4/4",
+        "scope": [
+          "14 删除撤销最后收口",
+          "7/9/16 辅助页残余",
+          "20 项全站回归与未通过清单",
+          "发布前浏览器/真机证据核对"
+        ],
+        "status": "Stage136 code-scope changes delivered; remaining 11 items acknowledged incomplete pending code/visual verification; no GitHub/real-device acceptance claim."
+      }
+    ],
+    "acceptanceBoundary": "四轮目标是完成代码和本地可执行自动化；GitHub Chromium/真机/发布需对应真实证据才能验收，未通过不改写为完成"
+  },
+  "releaseCloseout137to140": {
+    "goal": "四轮风险与发布门收口，轮次 100% 不等于代码 20/20 或真机已验收",
+    "rounds": [
+      {
+        "stage": 137,
+        "quarter": "1/4",
+        "scope": "删除恢复最终入口、完整备份恢复、无主附件清理三条安全链路",
+        "status": "implemented; Node checks passed in Stage137; real-device pending"
+      },
+      {
+        "stage": 138,
+        "quarter": "2/4",
+        "scope": "辅助工具、错误报告、禁用原因一致性及真实可执行行为",
+        "status": "expanded-code-and-node-complete; isolated layouts 3/3; GitHub and real-device pending"
+      },
+      {
+        "stage": 139,
+        "quarter": "3/4",
+        "scope": "PL PC 模组 计划 记录 字体/卡片/日历/帮助，8 断点和 3 主题",
+        "status": "Stage139 6 work packages implemented; 13 new tests, 1226/1226 Node pass; 24/24 static isolated DOM viewport/theme checks no document overflow; functional browser/real device pending."
+      },
+      {
+        "stage": 140,
+        "quarter": "4/4",
+        "scope": "20 项发布终审、GitHub Chromium、真机关键路径和正式部署决策",
+        "status": "Stage140 engineering and preflight delivered: 16 new tests; total Node 1242/1242, 24 static layout cases; live TEST site runner BLOCKED (0 actual cases); 4/4 work packages reviewed with release gate HOLD."
+      }
+    ],
+    "acceptanceBoundary": "Four implementation rounds close; do not infer production acceptance. Block until TEST site GitHub gate, real data safety test under disposable isolated data, device screenshots and user signoff."
+  },
+  "releaseGateStage140": {
+    "decision": "DO_NOT_PUBLISH_YET",
+    "engineeredCandidate": true,
+    "testSiteDeployed": "unverified",
+    "testSiteChromiumPassed": false,
+    "realDevicePassed": false,
+    "nativeRestoreEvidenceForStage140": false,
+    "backupRestoreAndImageExportOnCurrentSite": false,
+    "reason": "Read-only actual TEST-site browser attempt BLOCKED before navigation. No Stage140 live site/native restore/real phone evidence; formal site release prohibited."
+  },
+  "emergencyRestore141": {
+    "faultCode": "BACKUP-IMPORT-INCOMPLETE",
+    "rootCause": "preserveLocalUnlinkedForZip aborts when locally unlinked workbook has same pcId as incoming linked workbook",
+    "solution": "retain conflicting local orphan as separate unlinked attachment key; retain legacy recovery snapshot protection",
+    "userBackupIntegrity": "9 backup ZIP CRC PASS, 3 JSON parse PASS, 9 ZIP manifests and stored attachments SHA256/CRC PASS (not end-to-end browser restoration)",
+    "actualBrowserImport": "pending",
+    "productionRelease": "blocked"
+  },
+  "history": [],
+  "stage150": {
+    "date": "2026-11-03",
+    "scope": "第一轮关联正确性与分享隐私整改",
+    "checks": "新增 14 项专项已通过；全量回归待执行",
+    "non_goals": [
+      "搜索跨页定位属于第二轮",
+      "正式站未直接改动",
+      "无真实用户数据修改"
+    ]
+  },
+  "stage151": {
+    "date": "2026-11-03",
+    "scope": "固定三轮整改的第2轮：全局搜索定位、筛选上下文、异步建档关联安全",
+    "checks": "新增 13/13；全量 Node 1362/1362 PASS；Chromium 390px/1280px 组件 PASS，整站未执行",
+    "non_goals": [
+      "不清除旧筛选与本机数据",
+      "不修改 ZIP 或 schema",
+      "不在本轮正式推送"
+    ]
+  },
+  "stage152": {
+    "date": "2026-11-03",
+    "scope": "三轮产品整改第3轮，历史 ZIP 只读核验、8 断点 Chromium 组件回归、发布一致性与失败态整改",
+    "checks": "9/9 新增 Node；1371/1371 全量 Node（4 组 297+367+244+463）；Chromium 8 断点隔离组件 PASS；2 份历史完整备份只读校验 PASS；19/19 inline JS 和3份 workflow 解析通过。",
+    "releaseGate": "整站真实浏览器、正式站 GitHub CI、手机真实设备尚未执行，不得宣称全部通过"
+  },
+  "stage153": {
+    "scope": "只修复 CI 运行基线、前置失败证据和依赖门禁，不新增业务功能、不变更存档格式；原正式站线上 e8ca710 的原始首个失败日志不可得。",
+    "previousArtifact": "pl-synthetic-browser-result (21).zip，9 份失败日志；pl-round187-native-restore-evidence (5).zip，仅 run-context.txt",
+    "node": "244 files / 1385 PASS / 0 FAIL / 0 SKIP",
+    "chromium": "8/8 isolated component, NOT full app",
+    "runtime": "python + GitHub steps JSON 两套假故障插入执行成功；第一个失败门禁及跳过状态均可写入 ci-step-outcomes.txt",
+    "releaseState": "local-candidate, CI upload pending"
+  },
+  "v2Candidate": {
+    "round": "RC06",
+    "releaseApproved": false,
+    "schema": 26,
+    "native": "PENDING_CURRENT_SOURCE",
+    "historicalReports": "RC03 local native PASS 54/54; historical evidence only"
+  },
+  "v2ReleaseCandidate": {
+    "version": "8.1.12.348",
+    "schema": 26,
+    "release": "NOT_APPROVED",
+    "scope": "Review B–E data preservation, async confirmation protection, narrow editor layout; final native result pending"
+  }
 }

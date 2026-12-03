@@ -8,7 +8,7 @@ function sandbox(){const context={
   moduleRuleDisplay:r=>(r.systemId||r.familyId)+'/'+(r.editionId||''),moduleById:id=>context.modules.find(m=>m.id===id),modules:[],
   nativeModuleRulePopoverHTML:()=>'<div data-native-module-rule-family>切换规则只改变适用字段的显示，不删除已填写的 CoC / 招募资料。</div>',
   escapeHTML:x=>String(x).replaceAll('<','&lt;'),CSS:{escape:x=>x},document:{querySelector:()=>null},
-  normalizeLogRows:()=>[],normalizeParticipantAssignments:()=>[],normalizeKpc:()=>({}),normalizePlanSlots:()=>[],normalizeTableStatus:()=>'',hasPostRunDraft:()=>false,normalizePostRunDraft:()=>({}),
+  normalizeLogRows:()=>[],normalizeParticipantAssignments:()=>[],normalizeExternalParticipants:raw=>Array.isArray(raw)?raw:[],normalizeKpc:()=>({}),normalizePlanSlots:()=>[],normalizeTableStatus:()=>'',hasPostRunDraft:()=>false,normalizePostRunDraft:()=>({}),
   uid:()=> 'id-1',clone:x=>JSON.parse(JSON.stringify(x)),mutateRunPlan:()=>true,mutateRunRecord:()=>true,
   planInputPending:null,recordInputPending:null,runPlans:[],runRecords:[],
   };vm.createContext(context);for(const name of ['RUN_CANONICAL_ONLY_KEYS','RUN_RUNTIME_ONLY_KEYS','RUN_DRAFT_KNOWN_KEYS'])vm.runInContext(extractConst(name),context);vm.runInContext(extract('pcPreserveUnknownJsonProps','function normalizePcArchive('),context);vm.runInContext(extract('normalizeRunRuleSnapshot','function normalizeRunPlan('),context);return context;}
@@ -57,13 +57,13 @@ test('all table creation and conversion routes explicitly preserve or inherit ru
   assert.match(html,/plan\.ruleMeta\?\.source!==['"]user-selected['"]\)plan\.ruleMeta=newRunRuleFromModule\(mod\)/);
   assert.match(html,/ruleMeta:newRunRuleFromModule\(linkedModule\)/);
   assert.match(html,/ruleMeta:newRunRuleFromModule\(module\)/);
-  assert.match(html,/r\.moduleId=mod\.id;r\.moduleName=mod\.name;\/\* This archived table keeps its actual rule snapshot/);
+  assert.match(html,/r\.moduleId=mod\.id;r\.moduleLinkMode="";r\.moduleName=mod\.name;\/\* This archived table keeps its actual rule snapshot/);
   assert.doesNotMatch(html,/function normalizeRunRecord[\s\S]{0,400}ruleMeta: ?defaultModuleRuleMeta/);
 });
 test('plan and record editing expose a consistent family/system/edition selector with explicit commit',()=>{
   assert.match(html,/runRuleSelectorHTML\(plan,"plan"\)/);assert.match(html,/runRuleSelectorHTML\(r,"record"\)/);
   assert.match(html,/runRuleChangeFromControl\("plan",planId,e\.target\)/);assert.match(html,/runRuleChangeFromControl\("record",recordId,e\.target\)/);
-  assert.match(html,/本桌规则与当前模组不同；已保留原桌规则/);
+  assert.match(html,/本桌规则与模组规则不同，原桌规则已保留/);
   assert.match(html,/#recordsView \.table-record\.is-editing:has\(\.run-rule-menu\[open\]\)/);
   const x=sandbox(),record={id:'r1',moduleId:'m1',ruleMeta:{familyId:'brp',systemId:'coc',editionId:'7e',source:'module-inherited'}};
   x.runRecords.push(record);
