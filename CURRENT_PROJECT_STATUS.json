@@ -1,11 +1,11 @@
 {
   "format": "pl-life-current-project-status",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "current": {
     "stage": 168,
-    "appVersion": "8.1.12.348",
+    "appVersion": "8.1.12.349",
     "schemaVersion": 26,
-    "focus": "V2 RC07 · Review E consolidated candidate, native conversion and recovery pending; NOT_APPROVED"
+    "focus": "V2 Design09 test candidate; native/hosted/real device pending"
   },
   "currentVersionAcceptance": {
     "code": {
@@ -433,16 +433,16 @@
     "releaseState": "local-candidate, CI upload pending"
   },
   "v2Candidate": {
-    "round": "RC06",
+    "round": "Design09",
     "releaseApproved": false,
     "schema": 26,
     "native": "PENDING_CURRENT_SOURCE",
     "historicalReports": "RC03 local native PASS 54/54; historical evidence only"
   },
   "v2ReleaseCandidate": {
-    "version": "8.1.12.348",
+    "version": "8.1.12.349",
     "schema": 26,
     "release": "NOT_APPROVED",
-    "scope": "Review B–E data preservation, async confirmation protection, narrow editor layout; final native result pending"
+    "scope": "Design01–09; local tests and native gate separately recorded"
   }
 }

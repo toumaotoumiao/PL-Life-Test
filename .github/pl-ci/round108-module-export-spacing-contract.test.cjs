@@ -54,3 +54,19 @@ test('PC complete archive keeps its existing measured top/bottom spacing model',
   assert.match(body,/headerH\+metrics\.top\+Math\.max\(0,contentH\)\+metrics\.bottom/);
   assert.match(body,/contentTop:metrics\.top/);
 });
+
+test('integrated recruitment groups adjacent short fields and retains every long line',()=>{
+  const vm=require('node:vm');
+  const long=Array.from({length:85},(_,i)=>`原文第${i+1}行`);
+  const input=[['模组简介',long.join('\n')],['推荐技能','侦查'],['推荐职业','记者'],['车卡要求','0'],['备注','完整备注']];
+  const ctx={fillText(s,x,y){calls.push({s,x,y})}};let calls=[];
+  const sandbox={theme:()=>({}),document:{createElement:()=>({getContext:()=>({})})},moduleComputedScore:()=>null,moduleRuleDisplay:()=>'',moduleCocRecruitment:()=>false,moduleRecruitmentBlocksForExport:()=>input,moduleExportFullLines:(ctx,v,w,font)=>String(v).split('\n'),canvasFillRound(){},canvasTextFit:(ctx,v)=>v};
+  const fn=vm.runInNewContext(sliceBetween('function moduleCompleteBlocks(m,state,continuous=false){','function moduleCompleteCanvases(m,state){')+'\nmoduleCompleteBlocks',sandbox);
+  for(const density of ['compact','standard','relaxed']){
+    calls=[];const blocks=fn({}, {density,showHistory:false});
+    for(const b of blocks){const start=calls.length;b.draw(ctx,0,0,976);for(const a of calls.slice(start)){assert(a.y>=0&&a.y<b.h-58-b.contentTop,JSON.stringify(a));}}
+    for(const v of [...long,'侦查','记者','0','完整备注'])assert(calls.some(c=>c.s===v),v);
+    assert.equal(blocks.filter(b=>b.title==='招募资料').length,density==='relaxed'?0:1);
+    assert.equal(blocks.filter(b=>b.title.startsWith('模组简介')).length,Math.ceil(85/({compact:32,standard:28,relaxed:24}[density])));
+  }
+});
