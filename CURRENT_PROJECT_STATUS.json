@@ -3,9 +3,9 @@
   "updatedAt": "2026-12-04",
   "current": {
     "stage": 168,
-    "appVersion": "8.1.12.349",
+    "appVersion": "8.1.12.350",
     "schemaVersion": 26,
-    "focus": "V2 Design09 test candidate; native/hosted/real device pending"
+    "focus": "V2 UI refinement / test-site trial; native, hosted CI and real device pending"
   },
   "currentVersionAcceptance": {
     "code": {
@@ -440,9 +440,17 @@
     "historicalReports": "RC03 local native PASS 54/54; historical evidence only"
   },
   "v2ReleaseCandidate": {
-    "version": "8.1.12.349",
+    "version": "8.1.12.350",
     "schema": 26,
     "release": "NOT_APPROVED",
-    "scope": "Design01–09; local tests and native gate separately recorded"
+    "scope": "Design01–09 plus PL detail, record index, preference layout, empty months, action consistency and redundancy audit; test-site trial only"
+  },
+  "testSiteTrial": {
+    "version": "8.1.12.350",
+    "baseline": "8.1.12.349",
+    "native": "pending",
+    "hostedCI": "pending",
+    "production": "not approved",
+    "schema": 26
   }
 }
