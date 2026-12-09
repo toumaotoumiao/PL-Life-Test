@@ -24,7 +24,7 @@ try:
       body=page.locator('[data-settings-panel="migration"]')
       rec(f'{width}: primary old device one button',body.locator('#deviceMigrationExportBtn').is_visible() and body.locator('#deviceMigrationVerifyCurrentBtn').evaluate("el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)' || el.classList.contains('migration-secondary-link')"))
       rec(f'{width}: heritage export absent from landing',body.locator('#heritageExportBtn').count()==0)
-      page.evaluate("renderDeviceMigrationStatus('passed',{file:{name:'测试完整备份.zip',size:44000000},summary:{profiles:5,pcs:12,modules:9,records:24,media:31,workbooks:7}}); document.getElementById('deviceMigrationRestoreBtn').hidden=false; document.getElementById('deviceMigrationRestoreBtn').disabled=false; document.getElementById('deviceMigrationInspectBtn').textContent='更换文件';")
+      page.evaluate("async()=>{const original=inspectMigrationZipReadOnly;try{inspectMigrationZipReadOnly=async()=>({mode:'complete',profiles:5,pcs:12,modules:9,plans:3,records:24,media:31,workbooks:7,unlinkedMedia:0,unlinkedWorkbooks:0});await inspectDeviceMigrationInput(new File([new Uint8Array(44*1024*1024)],'测试完整备份.zip'));}finally{inspectMigrationZipReadOnly=original;}}")
       rec(f'{width}: verified card visible',page.locator('.migration-file-card').is_visible() and '44 MB' in page.locator('.migration-file-card').inner_text())
       rec(f'{width}: verified card counts','PC' in page.locator('.migration-file-card').inner_text() and '12' in page.locator('.migration-file-card').inner_text())
       rec(f'{width}: restore becomes dominant',page.locator('#deviceMigrationRestoreBtn').is_visible() and page.locator('#deviceMigrationInspectBtn').inner_text()=='更换文件')

@@ -5,7 +5,7 @@ test('all final export surfaces share one pixel-size inspection switch',()=>{
  assert.match(html,/id="uxExportPreviewSizeBtn"[^>]*aria-pressed="false"[^>]*aria-controls="uxExportPreviewStage"/);
  assert.match(html,/function syncUnifiedExportInspectionSize\(pending\)/);
  assert.match(html,/uxPendingExport=\{previewSize:uxExportPreviewSizeMode,/);
- assert.match(html,/syncUnifiedExportLayoutButtons\(pending\);syncUnifiedExportInspectionSize\(pending\)/);
+ assert.match(html,/syncUnifiedExportLayoutButtons\(pending\);syncExportFlowBusy\(pending\);syncUnifiedExportInspectionSize\(pending\)/);
  assert.match(html,/#uxExportPreviewSizeBtn\{min-height:44px!important/);
  assert.match(html,/#uxExportPreviewStage\[data-preview-size="native"\][^{]*\{[^}]*overflow:auto/);
 });

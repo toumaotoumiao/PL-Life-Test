@@ -11,8 +11,8 @@ test('migration settings keep the normal path compact and task-led',()=>{
   const b=index.indexOf('data-settings-panel="version"',a);
   assert.ok(a>0&&b>a,'migration panel missing');
   const body=index.slice(a,b);
-  assert.match(body,/旧设备/);
-  assert.match(body,/新设备/);
+  assert.match(body,/准备换设备/);
+  assert.match(body,/恢复完整备份/);
   assert.match(body,/导出完整备份/);
   assert.match(body,/id="deviceMigrationInspectBtn"[^>]*>选择备份/);
   assert.match(body,/<button[^>]*hidden[^>]*id="deviceMigrationRestoreBtn"[^>]*>恢复这份备份<\/button>/);

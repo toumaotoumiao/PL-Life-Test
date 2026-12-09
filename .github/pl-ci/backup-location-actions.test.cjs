@@ -27,11 +27,12 @@ test('backup settings offer distinct view and change actions without changing ba
 
 test('backup location controls distinguish writable handles from browser-managed downloads',()=>{
   const body=sourceBetween('async function updateExternalBackupUI(options = {}) {','async function checkExternalBackupSchedule() {');
-  assert.match(body,/"重新选择文件夹"/);
-  assert.match(body,/"重新选择备份文件"/);
+  assert.match(body,/"更改保存文件夹"/);
+  assert.match(body,/"更改备份文件"/);
   assert.match(body,/"备份列表"/);
-  assert.match(body,/"查看下载位置"/);
-  assert.match(body,/"更改下载目录"/);
+  assert.match(body,/"查看下载说明"/);
+  assert.match(body,/"使用浏览器下载"/);
+  assert.match(body,/chooseExternalBackupFolder.hidden = !directSupported/);
   assert.match(body,/\.hidden = !target&&!mobileMode/);
   assert.match(body,/浏览器下载目录（由浏览器设置管理，网页无法读取完整路径）/);
 });
@@ -64,13 +65,13 @@ test('successful fixed-folder backup offers location view; download requests ret
   assert.equal(retry.hidden,true);
   assert.equal(els.externalBackupNotice.hidden,false);
   context.showExternalBackupSuccessNotice({kind:'mobile-auto-download',fileName:'file.zip',locationName:'浏览器下载目录'});
-  assert.equal(els.externalBackupVerify.textContent,'查看下载位置');
+  assert.equal(els.externalBackupVerify.textContent,'查看下载说明');
   assert.equal(retry.hidden,false,'download retry is a separate secondary action');
   assert.match(els.externalBackupNoticeTitle.textContent,/已发起自动下载/);
   assert.match(els.externalBackupNoticeText.textContent,/无法确认浏览器是否真正落盘/);
   context.showExternalBackupSuccessNotice({kind:'mobile-user-save',fileName:'file.zip',locationName:'浏览器下载目录'});
   assert.equal(retry.hidden,true);
-  assert.equal(els.externalBackupVerify.textContent,'查看下载位置');
+  assert.equal(els.externalBackupVerify.textContent,'查看下载说明');
 });
 
 test('changing a fixed backup folder does not discard old target on cancel or failed test',()=>{
@@ -160,4 +161,52 @@ test('Stage168 valid legacy JSON shows archive counts but no fabricated attachme
  const src=sourceBetween('async function inspectExternalBackupFileObject(file) {','async function listExternalBackupFiles(')+sourceBetween('function externalBackupRowSummary(row){','function renderExternalBackupBrowserRows(');
  const ctx={assertSafeImportedObject:x=>x,isCanonicalArchive:()=>true,assertCanonicalIntegrity:()=>{},archiveCountsFromPayload:()=>({profiles:2,pcs:0,modules:1,plans:0,records:0})};vm.runInNewContext(src,ctx);
  const row=await ctx.inspectExternalBackupFileObject({name:'a.json',size:2,text:async()=> '{}' });assert.equal(row.ok,true);assert.match(row.integrity,/不含附件/);assert.doesNotMatch(ctx.externalBackupRowSummary(row),/图片|Excel/);
+});
+
+
+test('file-system capability wins over device heuristics, and active download mode overrides retained folder',()=>{
+  const source=sourceBetween('function externalBackupDirectPreferred()','function getExternalBackupMobileDeliveryMode()');
+  const ctx={externalBackupDirectSupported:()=>true,externalBackupLikelyMobileBrowser:()=>true};
+  vm.runInNewContext(source,ctx);assert.equal(ctx.externalBackupDirectPreferred(),true);
+  ctx.externalBackupDirectSupported=()=>false;assert.equal(ctx.externalBackupDirectPreferred(),false);
+  for(const name of ['writeExternalBackupNow','updateExternalBackupUI','checkExternalBackupSchedule']){
+    const start=html.indexOf('async function '+name+'(');const part=html.slice(start,start+1800);
+    assert.match(part,/directSupported && !externalBackupMobileConfigured\(\) \? await loadExternalBackupTarget\(\) : null/);
+  }
+});
+test('switch to download preserves folder, enabled setting and existing files; cancel changes nothing',async()=>{
+  const src=sourceBetween('async function chooseBrowserDownloadBackup(){','function canLocateExternalBackupFolder(){');
+  const events=[];let consent=false;
+  const ctx={externalBackupMobileFallbackSupported:()=>true,externalBackupMobileConfigured:()=>false,externalBackupInFlight:false,externalBackupMobileInFlight:false,appConfirm:async()=>consent,setExternalBackupFallbackMode:v=>events.push(v),setExternalBackupPendingAt:v=>events.push(v),clearMobileBackupReadyLink:()=>events.push('clear'),externalBackupMobilePrepared:{},els:{externalBackupNotice:{hidden:false}},updateExternalBackupUI:async()=>{},showToast:()=>{}};
+  vm.runInNewContext(src,ctx);assert.equal(await ctx.chooseBrowserDownloadBackup(),false);assert.deepEqual(events,[]);
+  consent=true;assert.equal(await ctx.chooseBrowserDownloadBackup(),true);assert.deepEqual(events,['mobile',0,'clear']);assert.equal(ctx.els.externalBackupNotice.hidden,true);
+  ctx.externalBackupInFlight=true;assert.equal(await ctx.chooseBrowserDownloadBackup(),false);assert.deepEqual(events,['mobile',0,'clear']);
+});
+
+// Backup serialization may compute canonical linked timestamps, but must never
+// change live records, even when serialization later fails.
+function detachedCanonicalFixture(){
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const ctx={clone,settings:{moduleArchive:{}},modules:[{id:'m',name:'Demo',createdAt:100,updatedAt:200,hoSystem:'',future:{v:0}}],runPlans:[{id:'p',moduleId:'m',moduleName:'Stale',createdAt:90,updatedAt:900,legacyHoSlots:1},{id:'n',moduleId:'',moduleName:'Demo',moduleLinkMode:'name-only',createdAt:100,updatedAt:100}],runRecords:[],profiles:[{id:'self',selfIntro:{ref:{name:'Old',id:'m'}}}],pcs:[{id:'pc',future:{zero:0}}],heritageLedger:[],BACKUP_FORMAT:'test',DATA_SCHEMA_VERSION:26,APP_NAME:'test',APP_UI_VERSION:'test',normalizeRichModule:m=>clone(m),normalizePcHoMode:v=>v,canonicalModuleFromRuntime:m=>clone(m),canonicalRunFromRuntime:(r,status,moduleId)=>({...clone(r),status,moduleId}),canonicalProfileFromRuntime:p=>clone(p),canonicalPcFromRuntime:p=>clone(p),selfProfileFrom:list=>list[0],reconcileSelfIntroIntentRefs:intro=>{intro.ref.name='Demo';},assertPcCollectionInputPreserved:()=>{},assertRunLogInputPreserved:()=>{},PLDataHeritage:{prune:()=>({entries:[]})}};
+  vm.createContext(ctx);vm.runInContext(sourceBetween('function buildCanonicalCollections(','function isCanonicalArchive('),ctx);return ctx;
+}
+test('canonical export operates on detached data, including legacy timestamps, HO and references',()=>{
+  const c=detachedCanonicalFixture();const snapshot=()=>JSON.stringify([c.profiles,c.pcs,c.modules,c.runPlans,c.runRecords]);const before=snapshot();const a=c.buildCanonicalArchive(true);assert.equal(snapshot(),before);assert.equal(a.data.modules[0].updatedAt,900);assert.equal(a.data.modules[0].hoSystem,'has');assert.equal(a.data.runs[0].moduleName,'Demo');assert.equal(a.data.runs[1].moduleId,'');assert.equal(a.data.runs[1].moduleLinkMode,'name-only');assert.equal(a.data.profiles[0].selfIntro.ref.name,'Demo');assert.equal(a.data.modules[0].future.v,0);
+  a.data.modules[0].future.v=99;assert.equal(snapshot(),before);assert.equal(c.buildCanonicalArchive(false).data.modules[0].future.v,0);
+  const expected=JSON.stringify(c.buildCanonicalArchive(false).data);const saved=c.buildCanonicalArchive(false,{commitRuntime:true});assert.equal(JSON.stringify(saved.data),expected);assert.equal(c.modules[0].updatedAt,900);assert.equal(c.runPlans[0].moduleName,'Demo');assert.equal(c.profiles[0].selfIntro.ref.name,'Demo');
+});
+test('canonical export failure leaves live business data untouched',()=>{
+  const c=detachedCanonicalFixture();const snapshot=()=>JSON.stringify([c.profiles,c.pcs,c.modules,c.runPlans,c.runRecords]);const before=snapshot();c.PLDataHeritage.prune=()=>{throw Error('synthetic serialization failure');};assert.throws(()=>c.buildCanonicalArchive(true),/synthetic serialization failure/);assert.equal(snapshot(),before);
+});
+test('legacy schedule IDs are stable during serialization, unique against existing IDs, and do not change source slots',()=>{
+  const c={normalizeLogRows:()=>[],normalizePostRunDraft:()=>({}),runCanonicalExtras:()=>({}),RUN_DRAFT_KNOWN_KEYS:new Set(),hasPostRunDraft:()=>false,pcPreserveUnknownJsonProps:(raw,base)=>({...raw,...base}),normalizeRunRuleSnapshot:raw=>raw||{},normalizeTableStatus:(v,d)=>v||d,normalizeParticipantAssignments:()=>[],normalizeExternalParticipants:()=>[],normalizeKpc:()=>({}),normalizePlanSlots:rows=>rows,uid:()=>{throw Error('must not use random slot ID')},RUN_RUNTIME_ONLY_KEYS:new Set()};
+  vm.createContext(c);vm.runInContext(sourceBetween('function canonicalRunFromRuntime(','function buildCanonicalCollections('),c);
+  const entity={id:'p',createdAt:100,updatedAt:200,timeSlots:[{date:'2026-12-01',future:{zero:0}},{id:'legacy-slot:p:0',date:'2026-12-02'},{date:'2026-12-03'}]};const before=JSON.stringify(entity);const first=c.canonicalRunFromRuntime(entity,'planned',''),second=c.canonicalRunFromRuntime(entity,'planned','');assert.equal(JSON.stringify(first),JSON.stringify(second));assert.equal(JSON.stringify(entity),before);assert.equal(first.schedule[0].id,'legacy-slot:p:0:1');assert.equal(first.schedule[1].id,'legacy-slot:p:0');assert.equal(first.schedule[2].id,'legacy-slot:p:2');assert.equal(first.schedule[0].future.zero,0);
+});
+
+test('successful first folder verification does not silently enable a paused schedule',async()=>{
+  const src=sourceBetween('async function chooseExternalBackupTarget() {','async function changeExternalBackupLocation()');
+  const events=[];const ctx={externalBackupSupported:()=>true,externalBackupDirectPreferred:()=>true,externalBackupFolderApiSupported:()=>true,externalBackupTargetCache:null,window:{showDirectoryPicker:async()=>({kind:'directory',name:'Demo'})},loadExternalBackupTarget:async()=>null,externalBackupPermission:async()=> 'granted',getExternalBackupEnabled:()=>false,getExternalBackupPendingAt:()=>0,getExternalBackupFallbackMode:()=>'',saveExternalBackupTarget:async x=>events.push('save:'+x.handle.name),setExternalBackupFallbackMode:v=>events.push('mode:'+v),setExternalBackupPendingAt:v=>events.push('pending:'+v),updateExternalBackupUI:async()=>{},writeExternalBackupNow:async o=>{events.push('verify:'+o.reason);return true;},setExternalBackupEnabled:v=>events.push('enabled:'+v),showToast:()=>{},appNotice:()=>{throw Error('unexpected notice')}};
+  vm.runInNewContext(src,ctx);assert.equal(await ctx.chooseExternalBackupTarget(),true);assert.deepEqual(events,['save:Demo','mode:','pending:0','verify:location-selected','enabled:false']);
+  events.length=0;ctx.getExternalBackupEnabled=()=>true;assert.equal(await ctx.chooseExternalBackupTarget(),true);assert.equal(events.at(-1),'enabled:true');
 });
