@@ -1,15 +1,15 @@
 {
   "format": "pl-life-current-project-status",
-  "updatedAt": "2026-12-09T05:26:46.805846+00:00",
+  "updatedAt": "2026-12-20T00:36:39+08:00",
   "current": {
     "stage": 168,
-    "appVersion": "8.1.12.350",
+    "appVersion": "8.1.12.356",
     "schemaVersion": 26,
-    "focus": "V2 Release03 extreme-content fixes / NOT APPROVED"
+    "focus": "个人偏好、个人统计与空白计划关闭处理。测试站候选，未发布。"
   },
   "currentVersionAcceptance": {
     "code": {
-      "status": "release03-candidate-not-approved",
+      "status": "scheme-b-personal-refinement",
       "stage165": "完成全站中文文案三轮计划中的第三轮源码整改。修正模组高级工具残缺的功能说明；对设置、PC、计划、模组编辑与导出帮助文本增加安全折行，保留原有长文本的内容和操作语义。新增七项 Stage165 静态测试并加入 Actions 门禁；新增 320、375、390、430、768、1024、1280、1440px × mist/tomato/night 主题 × 七主页面的合成档案 Chromium 检查，同时覆盖设置关闭、隐私切换、高级工具返回。全量 Node 1429/1429 PASS、20 个内嵌脚本语法 PASS、YAML 358 步解析 PASS、v8.1.12.343/schema26 发行预检 PASS。执行环境 Chromium 启动受系统套接字权限限制，故真实视觉与交互仍待 GitHub CI。未改 schema26、存储恢复代码、备份格式、用户个人档案与历史发布记录（2026-11-11）。",
       "stage164": "修改 index.html 中 34 组以及 module-tools.html 中 15 组应用提示，涉及导出图片、图库、Excel 导入、统计来源、计划关联、草稿与更新以及高级工具。修订语句重点为一事一句、说明已保存与未保存，下载请求不冒充落盘完成。新增 7 项专项静态测试并加入 GitHub CI，修订 6 项依赖旧字句的回归断言。全量 Node 1422/1422 PASS，HTML 内嵌 19 个脚本语法通过、Workflow YAML 356 步解析、v8.1.12.342/schema26 发行预检通过。沿用 Stage163 五宽度 Chromium 文案与溢出检查；schema26、存储格式、数据操作路径、历史版本及用户自填内容均未变动。正式站与手机仍待验收（2026-11-11）。",
       "stage163": "修改 index.html 与 module-tools.html 应用自带说明文案，完成 2 处 PC 空页面提示修订、主界面 51+37 组短句调整，以及模组工具 6 处文案与 2 个筛选标签调整；保留旧版历史、导入模板和用户自填资料。新增 5 项 UI 文案静态测试，并同步更新 6 项依赖旧文案的测试断言。全量 Node 1415/1415 PASS；Workflow YAML 355 步解析、v8.1.12.341 发行预检均通过。未变动 schema26、实际用户数据、导入与存储执行路径。发布候选为 v8.1.12.341；真实浏览器、手机和正式部署等待验收（2026-11-11）。",
@@ -24,7 +24,7 @@
       "stage154": "弹窗复用历史条目增加来源标记；匿名诊断、ZIP 核验向导更新测试断言；新增基础历史条目不被覆盖的隔离回归。全套 Node 1387/1387 PASS（2026-11-04，隔离工程）；schema26 未更改。",
       "stage153": "244 Node 测试文件，4组 352+359+347+327=1385/1385 PASS；14/14 Stage153 专项 PASS（其中2项实际运行失败证据生成脚本）；GitHub CI 两关键 workflow 添加前置完整日志/依赖门禁；schema26不变",
       "schema": "schema26 unchanged",
-      "dataCompatibility": "Stage160 新增只读模组归档表图片导出。只添加一个本机图片选项偏好 localStorage 键；不回写模组、关联桌次、PC 附件、备份数据或 schema26；未使用用户私人存档。",
+      "dataCompatibility": "schema26 与备份格式不变。新建空白计划未写入且没有中途保存时，关闭只移除内存项。中途已保存、填写过或不能确认时保留原保存流程。",
       "stage166": "依据用户第29份 CI 证据（commit ddeb48ca472356a566f8160d8904c413e1d8b5ac），ModuleToolbarActions、BackupLocationActions、UICopyStage163、ResponsiveCopyStage165 均在 page.goto(index.html) 抛出 Download is starting。共同根因为合成测试本地 Node HTTP 服务器将 .html 以 application/octet-stream 返回。修复 MIME 类型（HTML、JS、JSON、图片等），增加 HTTP 文档导航预检，补齐 Round290 tee 管道退出码并计入最终门禁。修复不改变应用业务数据、备份格式、schema26。Stage165 报告的其他已通过项目仍按原证据留存。新版 CI 和真实手机结果尚未执行。 Round290 若点击超时，额外保存点击目标、命中元素、dialog Modal 状态的匿名截图与诊断 JSON，避免下一轮缺少根因证据。HTTP 四项专项及全量 Node 实际 1433/1433 PASS（四组 374+360+337+362）。",
       "stage167": "第30份 CI 报告 commit 7c68ea0552bfbd94f006b065e99ba922f8ea0373：五个测试失败，其中 2 个确实存在点击遮挡风险，3 个测试入口未按现行 UI 操作。修复批量菜单关闭守卫和原生 showModal 对话框 modal inert 管理；测试改为点击手机侧栏设置、展开备份说明、在主站同源 iframe 内打开高级工具。新增 5 项 Node 守卫测试并加入 GitHub Actions。未更改用户数据存储/恢复/schema26。GitHub Chromium/真机待运行。 本地 Node 全量 1438/1438 PASS（原 Stage166 1433/1433，新增 Stage167 5 项），HTML 3 文件共 20 段内嵌 JS 语法通过，83 个 Python 文件解析通过，3 个 YAML 工作流通过，发布预检通过。",
       "stage168": "新增只读定位文件夹，备份摘要直接展示，移除重复读取入口；schema26 不变。 Node 全量 1441/1441 通过（新增3项），备份专项11/11通过。",
@@ -35,12 +35,17 @@
       "advancedFlow": "Settings nav/overview order and labels aligned; settings search excludes overview duplicates, hidden and retired UI, shares target ranking, opens nested disclosure, clears mobile query; clean tool footer hides draft status without discarding drafts; advanced integrity summary + manual check + issue disclosure, critical results auto-open, repair retained; PC attachments before diagnostics, developer diagnostics folded; issue-report button tracks real availability. Node 1464/1464; isolated Chromium 68/68, eight widths advanced and close button, seven theme geometry checks, seven desktop nav clicks and seven mobile switch-handler checks; synthetic archives and saved settings unchanged. schema26 unchanged.",
       "release01": "Restored missing PC identity checks in effective integrity report; duplicate PC ID critical protection verified, missing ID detection tested; no automatic repair; schema26 unchanged. Node 1465/1465.",
       "release02": "Application source unchanged from Release01; re-ran 1465 Node checks. Expanded real synthetic Excel and PNG/ZIP workflow checks.",
-      "release03": "Measured record-line pagination with continuation and original record number; conditional complete title blocks for integrated PC/module dossier; bounded UTF-8 filename stem; six new Node tests, two updated dependency fixtures. Node 1471/1471. No schema/storage change."
+      "release03": "Measured record-line pagination with continuation and original record number; conditional complete title blocks for integrated PC/module dossier; bounded UTF-8 filename stem; six new Node tests, two updated dependency fixtures. Node 1471/1471. No schema/storage change.",
+      "release04": "计划身份筛选包含兼任；取消单独兼任选项，旧筛选恢复全部；月历区分同桌兼任与同时间段不同身份多桌；统计及年历图例按实际显示范围生成。schema26 不变。",
+      "schemeB": "Original seven buttons reused; layout and group selection only; version/cache 352, schema26 unchanged.",
+      "schemeBRefinement": "CSS scoped to schemeBNav, reduced desktop dividers, mobile capsule secondary row with 44px hit area, focus and reduced motion. Routing unchanged. Node 1476/1476, isolated browser 39/39.",
+      "personalRefinement": "个人偏好分区阅读与编辑、意向模组共用搜索、个人统计快捷筛选、年度活动范围、统计图片分页、窄屏与平板排版及空白计划关闭处理。schema26 保持不变。"
     },
     "browser": {
-      "local": "Release03 isolated Chromium: extreme content and fallback 16/16, cancel/privacy change 8/8. 700 lines in order across five decoded PNG pages in ZIP; PC/module 362-character titles fully drawn, decoded PNG; actual default path/privacy/Excel evidence from Release01/02 retained as prior-source evidence, not rerun in full.",
+      "local": "本地 Chromium 141。常用宽度与主题检查 400/400，个人页补充宽度 48/48，功能 62/62，独立预览与原有计划及记录 34/34，统计绘制及分页 34/34。偏好 PNG、统计分图 ZIP、离线回读与空白计划检查通过。只使用虚构数据。",
       "github": "本候选尚未执行 GitHub Actions。",
-      "upstreamFailure": "Stage166 HTTP MIME 故障不再复发；第30份报告为 5 个独立用例失败，2 项点击遮挡、3 项测试入口失效，不可视为同一上游错误。"
+      "upstreamFailure": "Stage166 HTTP MIME 故障不再复发；第30份报告为 5 个独立用例失败，2 项点击遮挡、3 项测试入口失效，不可视为同一上游错误。",
+      "schemeB": "v356 独立预览及计划记录检查 34/34。实际移动设备尚未验证。"
     },
     "realDevice": {
       "state": "targeted-checks-pending",
@@ -54,8 +59,8 @@
     "release": {
       "status": "hold-production-not-deployed-pending-test-site-and-real-device",
       "artifactNames": [],
-      "reason": "No release approval. Latest local edge fixes verified. Native restore, persistent attachment, real devices, hosted CI pending.",
-      "blockingReason": "Native gate previously blocked before database; not retried here. Updated Windows gate with exact Release03 project for next acceptance. Full export/theme/privacy combinations and other title surfaces remain untested."
+      "reason": "v356 personal pages and plan draft changes, test-site only.",
+      "blockingReason": "Pending hosted CI, physical device and previous archive acceptance."
     }
   },
   "workstreams": {
@@ -448,14 +453,14 @@
     "historicalReports": "RC03 local native PASS 54/54; historical evidence only"
   },
   "v2ReleaseCandidate": {
-    "version": "8.1.12.350",
+    "version": "8.1.12.351",
     "schema": 26,
     "release": "NOT_APPROVED",
-    "scope": "Release03 content-only fixes and cancellation revalidation; not approved"
+    "scope": "Release04 RoleFlow; test-site candidate only"
   },
   "testSiteTrial": {
-    "version": "8.1.12.350",
-    "baseline": "8.1.12.349",
+    "version": "8.1.12.353",
+    "baseline": "8.1.12.350",
     "native": "pending",
     "hostedCI": "pending",
     "production": "not approved",
@@ -1656,5 +1661,75 @@
     "releaseApproved": false,
     "native": "not run; prior block",
     "scope": "synthetic demo, not real device"
+  },
+  "schemeBTrial": {
+    "baseline": "8.1.12.351 Release04",
+    "scope": "two-level main navigation; no business or storage changes",
+    "status": "local trial verified",
+    "releaseApproved": false,
+    "node": "1476/1476",
+    "browser": "24 checks passed: 14 desktop/mobile view clicks, 8 widths, group recall, business data unchanged; no page errors",
+    "native": "Release03 native evidence historical; not rerun",
+    "deployment": "not deployed",
+    "refinement": {
+      "baseline": "8.1.12.352",
+      "version": "8.1.12.353",
+      "scope": "navigation CSS only; original navigation routing and business logic unchanged",
+      "status": "local navigation refinement verified",
+      "node": "1476/1476",
+      "browser": "39/39: 14 view clicks, 8 widths, 14 theme/width checks, group recall, keyboard Enter and data snapshot",
+      "scroll": "observed hidden at top and visible on scroll; scroll-navigation click not separately verified",
+      "releaseApproved": false,
+      "device": "not rerun",
+      "deployment": "not deployed"
+    },
+    "archiveRefinement": {
+      "baseline": "8.1.12.353",
+      "version": "8.1.12.354",
+      "scope": "three archive header and search layouts, workspace toggle relocated, existing PC tools proxied in mobile sheet; no business data model or storage changes",
+      "releaseApproved": false,
+      "deployment": "not deployed",
+      "node": "1476/1476",
+      "browser": "41/41 targeted checks: 24 widths and 17 actions/theme/privacy/data checks",
+      "status": "local archive refinement verified",
+      "device": "not rerun",
+      "next": "plans and records page polish, then preferences/stats"
+    },
+    "runRefinement": {
+      "baseline": "8.1.12.354",
+      "version": "8.1.12.355",
+      "scope": "plan toolbar, mobile quick scheduling disclosure, record index width and detail layout; schema and write paths unchanged",
+      "releaseApproved": false,
+      "deployment": "not deployed",
+      "node": "1476/1476",
+      "browser": "29/32 raw, 16/16 width subset; separate baseline comparison confirmed existing save side effect and unchanged record detail read-only path",
+      "status": "test-only layout refinement, historical save side effect open",
+      "next": "investigate blank-plan save side effect, then preferences and stats",
+      "device": "not rerun",
+      "dataRisk": "Synthetic fixture: 11 differing field paths including module timestamps, legacy fields and participant links in both v354/v355. No real data tested. Do not approve production."
+    },
+    "personalRefinement": {
+      "baseline": "8.1.12.355",
+      "version": "8.1.12.356",
+      "scope": "个人偏好分区阅读与编辑、意向模组共用搜索、个人统计快捷筛选、年度活动范围、统计图片分页、窄屏与平板排版及空白计划关闭处理。schema26 保持不变。",
+      "releaseApproved": false,
+      "deployment": "not deployed",
+      "device": "not run",
+      "browser": "本地 Chromium 141。常用宽度与主题检查 400/400，个人页补充宽度 48/48，功能 62/62，独立预览与原有计划及记录 34/34，统计绘制及分页 34/34。偏好 PNG、统计分图 ZIP、离线回读与空白计划检查通过。只使用虚构数据。",
+      "node": "1476/1476",
+      "next": "真机复核编辑与导出，测试站 CI、历史数据与原生库回归。",
+      "status": "local synthetic checks passed; test candidate only",
+      "planCheck": {
+        "blankCloseCommits": 0,
+        "blankCloseChangedFields": 0,
+        "priorSaveRemovalRetry": true
+      },
+      "exports": "自定义筛选、跨年展示、总览边距与统计条目完整分页。",
+      "packaged": [
+        "PL-Life-Test_v8.1.12.356_Personal.zip",
+        "PL-Life_v8.1.12.356_Preview.html",
+        "PL-Life_v8.1.12.356_Evidence.zip"
+      ]
+    }
   }
 }

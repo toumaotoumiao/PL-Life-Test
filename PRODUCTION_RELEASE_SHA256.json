@@ -1,5 +1,5 @@
 {
-  "appVersion": "8.1.12.350",
+  "appVersion": "8.1.12.356",
   "files": {
     ".github/pl-ci/README.md": "2b677ce98231eb5ab19ee752c0996f7a946ba873cda856d08d5e0b9e8712730d",
     ".github/pl-ci/ROUND130_VISUAL_AUDIT.md": "2292c9b433387ea214430d119809a212037f84f4e110e4e626f7565ea540e6f9",
@@ -32,7 +32,7 @@
     ".github/pl-ci/round102-environment-isolation.test.cjs": "9256bbba545b7d1ed3782c8eb037001b95238e0ffde8030b74f0e2d050efc27d",
     ".github/pl-ci/round103-records-recap-preview-layout.test.cjs": "6e591a7207a0c1c442a57a57de699d07310498724eef7dec902526ed90ccece3",
     ".github/pl-ci/round104-pc-archive-layout-contract.test.cjs": "c962a28f8dfa4debc7c0eb5f623e783578852d5b914302dea7e1d5e7569d2653",
-    ".github/pl-ci/round105-calendar-role-color-contract.test.cjs": "97b96e2fc7a88794f5ad961be3d4698c8f22d04709608b87298a0a873c4694d6",
+    ".github/pl-ci/round105-calendar-role-color-contract.test.cjs": "0ec48111aa6fec8c1e8965dee34d4b7752d387599b5ab6cdbf0e33e5f3f84761",
     ".github/pl-ci/round106-inline-export-privacy.test.cjs": "1bf1b2d48b4fe5c0277da35935a12cba172998f581bf155b9defc6045fbe4590",
     ".github/pl-ci/round107-final-preview-return-contract.test.cjs": "026cd9c46882fb5b3fa15979a89e81c09acc747f22fd420837e3f9757100fe0b",
     ".github/pl-ci/round108-module-export-spacing-contract.test.cjs": "7c12a2aa822f20305c7f9e743a081968ed979c3a3f57028f3febbfee9fff47ff",
@@ -446,12 +446,12 @@
     ".github/workflows/pl-native-restore-gate.yml": "de4c30f82938a115816aae2ec39f28880929fb07e82ce427ab24e6950ddc07d3",
     ".github/workflows/pl-stage140-live-test-gate.yml": "f1665a8fa143e336b36a7640457a5a51536ea9a015fc704d07c057b036220acc",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "CURRENT_PROJECT_STATUS.json": "e43339138b94ccc7f1ff6720e2d87d6cb091c96615c288a38c019c4ab247e4ee",
+    "CURRENT_PROJECT_STATUS.json": "0cc0d0dc0c456ad5017a4a93c429805290bdfd64dda2d1c63859a45eb785e730",
     "PRODUCTION_RELEASE_GUIDE.md": "518637e736509987e4be70d3c81caa0eaed8e2b5b2d8c9bd538b449c75c5a24c",
-    "README.md": "75ccb700222f39d8dab3c1710db99ef55134ac3f1b9e4ab7073370abd06d466a",
+    "README.md": "34ba60ca4987cdb3d7ff5bb11ae24ee7b625cbefae3d4ae4b7bfe1b442b61ad8",
     "RUN_STAGE48_NATIVE_RECOVERY.cmd": "a059b5ad447aafe81be0b8ea4ed7da240987a108389ef2ddb9efb58d629128d8",
     "STAGE48_NATIVE_RECOVERY_WINDOWS.md": "d7a16e54bed2232b2d875be5d025da32dd3c62bd389650ece8754175ffe73c85",
-    "aux-issue-report.js": "64b07c6fa42b08ddb246dae645a9d6358ced148e577f7a80826c0fd3f4af90fa",
+    "aux-issue-report.js": "33f11e22a3dc864c98d282947a5bbec5faba4ebdb940369eb22d56afcd6d64d6",
     "backup-restore-preflight.js": "24a5a04a3670e1aa644943b19974b248a3dcfef3ba995dd0319c561b8af22212",
     "data-heritage-apply.js": "d8ee2bef9cd92e8bcd278ff69d9ddff75b43279e5b17ee1a59820971f4506975",
     "data-heritage-batch.js": "9b0923090a4f436428fd2344883126803cf49120d160ef6f066f916214092b59",
@@ -462,13 +462,13 @@
     "field-adapters.js": "da63e7fe31dfc2c7d60a1f9fee89b086f536aa2e08c6a9f981570cf75c70f104",
     "icon-192.png": "3d46c12b419c558a3c59aea313b6c479df2a1c88c93ca696d6985310872b24d7",
     "icon-512.png": "223fe2f59ceb16cb943b907a05685aba8e456e658b3e3c0356efacc0a3997294",
-    "index.html": "6c936597a933ca31c3084765400477c15b593f634a43dd4a689d8ed1ab7cc6f2",
+    "index.html": "4356a173bdf77a2660e1b0791b73119a78d8101edf78f00813e3013a577f38db",
     "manifest.webmanifest": "eb8fc852d053083469143fdbb5a4ed372a9c18a6b4f9dec21a21a0b4839b915d",
     "module-query-bridge.js": "9c150642b979e6786867a63b76d2f0b508b04bff197d7f40b386713edd320469",
     "module-tools.html": "98cfa91aec12801afce8988ce886ffe2af32b54234f4045647fd688944f8b4e1",
     "pc-query-bridge.js": "d093f10dc54944b8d0f280f68ce0fef8d00a5729a6226ee3d71628e91adbe01c",
-    "plan-query-bridge.js": "d149fe706f289a2d1af5869f3fbe82413d5ee5fd78834745c4ffe93fde356f93",
-    "production-release-manifest.json": "070138c759b0cc97e1b816de42ac6567611280f234fa5dcc31427931483c39bb",
+    "plan-query-bridge.js": "74d7b76db68603f591ddc7ab6e6647bee8308d733d6e3c60dd162c288c64750b",
+    "production-release-manifest.json": "46b684b3247bdad2e0ff6adfc1d545974b432095e6a310691cf76e21639e5193",
     "profile-query-bridge.js": "2f542602ebf1a9a22f47e19f56cc0cecf7edd718c9410605e34f0a67c01a55a4",
     "query-core.js": "ef27972b87cf298a53c0c0b8dc68fa7d872433e264e0404f4cc48e04e724843b",
     "query-engine.js": "3f812d89e50a2d3fdd09975842bd22403e0784685bddf1e93eda77f12e053c5a",
@@ -480,7 +480,7 @@
     "runtime-environment.js": "0230d50609d5d45eee157659bca47e4dc371c8861c8a27d3eb85a0334a721045",
     "showcase-core.js": "47c86bde6e801281bb643a55a60e4023887edfc12f36121bd49a1d09fb778548",
     "stats-query-bridge.js": "a92cd30e1bdccc00e347b7aedad10f0f8853fc46b0e154b57066f9091cff5157",
-    "storage-diagnostic.html": "0aa3339197bbcb4519fac663ba590b47a326f51c4a9e58105a38bc963f5cdba4",
-    "sw.js": "72bc5851e903981828883f11de2914b83cb695fba84376c8f72bae6b9c93dd2a"
+    "storage-diagnostic.html": "d94c19e5878a0b7fd16a10191ef616fd12fa8ea91d3558ea554d5d3facd27e62",
+    "sw.js": "b8084ba5d6b8c98b24e5dbc1efa4820ee558c7376601353e1a3f8a680f0610da"
   }
 }
